@@ -1,0 +1,111 @@
+541:                     headers: { 'Content-Type': 'application/json' },
+542:                     body: JSON.stringify({ query: query })
+543:                 });
+544:                 const data = await response.json();
+545:                 
+546:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+547:                 html += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\u26a1 AI Optimization Tips</div>';
+548:                 data.optimizations.forEach(tip => {
+549:                     if (tip.issue !== '-') {
+550:                         html += '<div style="margin-bottom: 10px; padding: 10px; background: var(--bg2); border-radius: 4px; border-left: 3px solid var(--amber);">';
+551:                         html += '<div style="color: var(--amber); font-weight: 600; font-size: 12px; margin-bottom: 4px;">' + tip.issue + '</div>';
+552:                         html += '<div style="font-size: 11px; color: var(--text3); margin-bottom: 4px;">' + tip.problem + '</div>';
+553:                         html += '<div style="font-size: 11px; color: var(--green); margin-bottom: 4px;"><strong>Tip:</strong> ' + tip.suggestion + '</div>';
+554:                         html += '<div style="font-size: 10px; color: var(--teal);"><strong>Example:</strong> ' + tip.example + '</div>';
+555:                         html += '</div>';
+556:                     }
+557:                 });
+558:                 html += '</div>';
+559:                 
+560:                 outputDiv.innerHTML = html;
+561:                 outputDiv.className = 'result-box';
+562:             } catch (e) {
+563:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+564:             }
+565:         }
+566: 
+567:         async function showLearningPath() {
+568:             if (!ensureBackend()) return;
+569:             const outputDiv = document.getElementById('result-output');
+570:             outputDiv.innerHTML = '<div class="spinner"></div> AI is building your learning path...';
+571:             
+572:             try {
+573:                 const response = await fetch('/api/learning-path');
+574:                 const data = await response.json();
+575:                 
+576:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+577:                 html += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\U0001f4da AI Learning Path</div>';
+578:                 html += '<div style="font-size: 11px; color: var(--text3); margin-bottom: 16px;">Total estimated time: ' + data.total_time + '</div>';
+579:                 data.learning_path.forEach(step => {
+580:                     const colors = {Easy: 'var(--green)', Medium: 'var(--amber)', Hard: 'var(--red)', Expert: 'var(--purple)'};
+581:                     html += '<div style="margin-bottom: 12px; padding: 12px; background: var(--bg2); border-radius: 4px; border-left: 4px solid ' + colors[step.difficulty] + ';">';
+582:                     html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">';
+583:                     html += '<span style="font-weight: 600; font-size: 12px;">Step ' + step.step + ': ' + step.title + '</span>';
+584:                     html += '<span style="font-size: 10px; padding: 2px 6px; background: ' + colors[step.difficulty] + '; border-radius: 3px; color: white;">' + step.difficulty + '</span>';
+585:                     html += '</div>';
+586:                     html += '<div style="font-size: 11px; color: var(--text2); margin-bottom: 6px;">' + step.description + '</div>';
+587:                     html += '<div style="font-size: 10px; color: var(--teal);"><strong>Concepts:</strong> ' + step.concepts.join(', ') + '</div>';
+588:                     html += '<div style="font-size: 10px; color: var(--text3); margin-top: 4px;"><strong>Time:</strong> ' + step.estimated_time + '</div>';
+589:                     html += '<button onclick="switchTask(\\'' + step.task_id + '\\')" style="margin-top: 8px; padding: 4px 10px; background: var(--teal); border: none; border-radius: 4px; color: var(--bg); font-size: 10px; cursor: pointer;">Start Task</button>';
+590:                     html += '</div>';
+591:                 });
+592:                 html += '</div>';
+593:                 
+594:                 outputDiv.innerHTML = html;
+595:                 outputDiv.className = 'result-box';
+596:             } catch (e) {
+597:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+598:             }
+599:         }
+600: 
+601:         async function askAITutor() {
+602:             if (!ensureBackend()) return;
+603:             const message = prompt('Ask the AI Tutor anything about SQL:');
+604:             if (!message) return;
+605:             
+606:             const outputDiv = document.getElementById('result-output');
+607:             outputDiv.innerHTML = '<div class="spinner"></div> AI Tutor is thinking...';
+608:             
+609:             try {
+610:                 const response = await fetch('/api/ai-tutor', {
+611:                     method: 'POST',
+612:                     headers: { 'Content-Type': 'application/json' },
+613:                     body: JSON.stringify({ message: message })
+614:                 });
+615:                 const data = await response.json();
+616:                 
+617:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+618:                 html += '<div style="color: var(--teal); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\U0001f916 AI SQL Tutor</div>';
+619:                 html += '<div style="font-size: 11px; color: var(--text3); margin-bottom: 12px; padding: 8px; background: var(--bg2); border-radius: 4px;"><strong>You asked:</strong> ' + data.message + '</div>';
+620:                 data.tutor_response.forEach(res => {
+621:                     html += '<div style="margin-bottom: 12px; padding: 12px; background: var(--bg2); border-radius: 4px;">';
+622:                     html += '<div style="color: var(--gold); font-weight: 600; font-size: 12px; margin-bottom: 6px;">' + res.topic + '</div>';
+623:                     html += '<div style="font-size: 11px; color: var(--text2); margin-bottom: 6px;">' + res.explanation + '</div>';
+624:                     if (res.tips) {
+625:                         html += '<div style="font-size: 10px;"><strong>Tips:</strong></div>';
+626:                         res.tips.forEach(t => {
+627:                             html += '<div style="font-size: 10px; color: var(--text3); margin-left: 8px;">\u2022 ' + t + '</div>';
+628:                         });
+629:                     }
+630:                     if (res.example) {
+631:                         html += '<div style="font-size: 10px; color: var(--teal); margin-top: 4px;"><strong>Example:</strong> ' + res.example + '</div>';
+632:                     }
+633:                     html += '</div>';
+634:                 });
+635:                 html += '</div>';
+636:                 
+637:                 outputDiv.innerHTML = html;
+638:                 outputDiv.className = 'result-box';
+639:             } catch (e) {
+640:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+641:             }
+642:         }
+643: 
+644:         document.addEventListener('keydown', e => {
+645:             if (e.ctrlKey && e.key === 'Enter') {
+646:                 runQuery();
+647:             }
+648:         });
+649: 
+650:         window.addEventListener('load', init);
+651:     

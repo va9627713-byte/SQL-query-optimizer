@@ -1,0 +1,13 @@
+version: "1.0.0"
+metadata:
+  name: "SQL Query Optimizer"
+  description: "A real-world SQL query optimization environment for AI agents."
+  author: "OpenEnv Hackathon 2026 Participant"
+  tags: ["sql", "database", "rl", "agent-benchmarking"]
+environment:
+  type: "web_api"
+  port: 7860
+  endpoints:
+    reset: "/reset"
+    step: "/step"
+    state: "/state"

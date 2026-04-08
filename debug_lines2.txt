@@ -1,0 +1,652 @@
+1: 0: 
+2: 1:         function safeJson(id, fallback) {
+3: 1:             const element = document.getElementById(id);
+4: 2:             if (!element) {
+5: 2:                 return { data: fallback, backend: false };
+6: 1:             }
+7: 1:             const raw = element.textContent.trim();
+8: 2:             if (!raw || raw.startsWith('{{')) {
+9: 2:                 return { data: fallback, backend: false };
+10: 1:             }
+11: 2:             try {
+12: 2:                 return { data: JSON.parse(raw), backend: true };
+13: 2:             } catch (err) {
+14: 2:                 console.warn(`Could not parse ${id}:`, err);
+15: 2:                 return { data: fallback, backend: false };
+16: 1:             }
+17: 0:         }
+18: 0: 
+19: 1:         const tasksJson = safeJson('tasks-json', {
+20: 2:             task_1: {
+21: 2:                 id: 'task_1',
+22: 2:                 title: 'Sample Task',
+23: 2:                 description: 'This page is running without the Flask backend.',
+24: 2:                 difficulty: 'Easy',
+25: 2:                 max_steps: 1,
+26: 2:                 criteria: [],
+27: 2:                 answer: 'SELECT 1;'
+28: 1:             }
+29: 0:         });
+30: 0: 
+31: 1:         const schemaJson = safeJson('schema-json', {
+32: 2:             employees: {
+33: 2:                 columns: ['id', 'name']
+34: 1:             }
+35: 0:         });
+36: 0: 
+37: 0:         const TASKS_DATA = tasksJson.data;
+38: 0:         const SCHEMA_DATA = schemaJson.data;
+39: 0:         const BACKEND_AVAILABLE = tasksJson.backend && schemaJson.backend;
+40: 0:         const taskIds = Object.keys(TASKS_DATA);
+41: 0:         
+42: 0:         console.log('Tasks loaded:', taskIds);
+43: 0:         console.log('Available tasks:', JSON.stringify(TASKS_DATA, null, 2));
+44: 0:         
+45: 0:         let currentTask = 'task_1';
+46: 0:         let sessionInitialized = false;
+47: 0:         let currentScore = 0;
+48: 0:         let currentStep = 0;
+49: 0:         let maxSteps = 5;
+50: 0: 
+51: 1:         function init() {
+52: 1:             console.log('Initializing app...');
+53: 1:             document.getElementById('stat-tasks').textContent = taskIds.length;
+54: 1:             loadSchema();
+55: 1:             loadStats();
+56: 1:             loadTask('task_1');
+57: 1:             console.log('App initialized with', taskIds.length, 'tasks');
+58: 0:         }
+59: 0: 
+60: 1:         async function initializeSession(taskId) {
+61: 2:             if (!BACKEND_AVAILABLE) {
+62: 2:                 return null;
+63: 1:             }
+64: 2:             try {
+65: 2:                 console.log('Initializing session for:', taskId);
+66: 3:                 const response = await fetch('/reset', {
+67: 3:                     method: 'POST',
+68: 3:                     headers: { 'Content-Type': 'application/json' },
+69: 3:                     body: JSON.stringify({ task_id: taskId })
+70: 2:                 });
+71: 2:                 
+72: 3:                 if (!response.ok) {
+73: 3:                     throw new Error('Failed to initialize: ' + response.status);
+74: 2:                 }
+75: 2:                 
+76: 2:                 const data = await response.json();
+77: 2:                 console.log('Session initialized:', data);
+78: 2:                 sessionInitialized = true;
+79: 2:                 updateSessionStatus('Session ready');
+80: 2:                 return data;
+81: 2:             } catch (e) {
+82: 2:                 console.error('Session init error:', e);
+83: 2:                 updateSessionStatus('Session error: ' + e.message);
+84: 2:                 return null;
+85: 1:             }
+86: 0:         }
+87: 0: 
+88: 1:         function updateSessionStatus(status) {
+89: 1:             document.getElementById('session-status').textContent = status;
+90: 0:         }
+91: 0: 
+92: 1:         function ensureBackend() {
+93: 1:             if (BACKEND_AVAILABLE) return true;
+94: 1:             updateSessionStatus('Backend unavailable');
+95: 1:             document.getElementById('result-output').innerHTML = '<div class="result-placeholder" style="color:orange">Flask backend not available. Start the app and open via its server URL.</div>';
+96: 1:             return false;
+97: 0:         }
+98: 0: 
+99: 1:         function switchTask(taskId) {
+100: 1:             console.log('Switching to task:', taskId);
+101: 1:             currentTask = taskId;
+102: 1:             document.querySelectorAll('.task-tab').forEach(tab => tab.classList.remove('active'));
+103: 1:             // Find the button that called this function
+104: 1:             const buttons = document.querySelectorAll('.task-tab');
+105: 2:             buttons.forEach(btn => {
+106: 3:                 if (btn.getAttribute('onclick').includes(taskId)) {
+107: 3:                     btn.classList.add('active');
+108: 2:                 }
+109: 1:             });
+110: 1:             loadTask(taskId);
+111: 0:         }
+112: 0: 
+113: 1:         async function loadTask(taskId) {
+114: 1:             currentTask = taskId;
+115: 1:             const task = TASKS_DATA[taskId];
+116: 1:             console.log('Loading task:', taskId, task);
+117: 1:             
+118: 2:             if (!task) {
+119: 2:                 console.error('Task not found:', taskId);
+120: 2:                 updateSessionStatus('Task not found');
+121: 2:                 return;
+122: 1:             }
+123: 1:             
+124: 1:             sessionInitialized = false;
+125: 1:             maxSteps = task.max_steps || 5;
+126: 1:             document.getElementById('max-steps').textContent = maxSteps;
+127: 1:             document.getElementById('step-count').textContent = '0';
+128: 1:             document.getElementById('total-score').textContent = '0%';
+129: 1:             currentScore = 0;
+130: 1:             currentStep = 0;
+131: 1:             updateSessionStatus('Initializing ' + taskId + '...');
+132: 1: 
+133: 2:             if (!BACKEND_AVAILABLE) {
+134: 2:                 document.getElementById('query-input').value = '';
+135: 2:                 document.getElementById('grade-section').classList.add('hidden');
+136: 2:                 const titleDisplay = document.getElementById('task-title-display');
+137: 3:                 if (titleDisplay) {
+138: 3:                     titleDisplay.textContent = task.title + ' (' + task.difficulty + ')';
+139: 2:                 }
+140: 2:                 document.getElementById('result-output').innerHTML = '<div class="result-placeholder" style="color:orange">Flask backend not available. Run app.py and open the app through its server URL, not Go Live.</div>';
+141: 2:                 return;
+142: 1:             }
+143: 1:             
+144: 1:             const result = await initializeSession(taskId);
+145: 1:             
+146: 2:             if (result) {
+147: 2:                 document.getElementById('query-input').value = '';
+148: 2:                 document.getElementById('grade-section').classList.add('hidden');
+149: 2:                 const titleDisplay = document.getElementById('task-title-display');
+150: 3:                 if (titleDisplay) {
+151: 3:                     titleDisplay.textContent = task.title + ' (' + task.difficulty + ')';
+152: 2:                 }
+153: 2:                 document.getElementById('result-output').innerHTML = '<div class="result-placeholder">Write your SQL query for ' + task.title + '</div>';
+154: 2:                 updateSessionStatus(task.difficulty + ' - Ready');
+155: 2:             } else {
+156: 2:                 document.getElementById('result-output').innerHTML = '<div class="result-placeholder" style="color:red">Error loading task. Is server running?</div>';
+157: 1:             }
+158: 0:         }
+159: 0: 
+160: 1:         async function runQuery() {
+161: 1:             const query = document.getElementById('query-input').value.trim();
+162: 2:             if (!query) {
+163: 2:                 alert('Please enter a query');
+164: 2:                 return;
+165: 1:             }
+166: 1: 
+167: 1:             const outputDiv = document.getElementById('result-output');
+168: 1:             outputDiv.innerHTML = '<div class="spinner"></div> Executing query...';
+169: 1:             updateSessionStatus('Running query...');
+170: 1: 
+171: 2:             try {
+172: 3:                 if (!sessionInitialized) {
+173: 3:                     console.log('Re-initializing session for:', currentTask);
+174: 3:                     const initResult = await initializeSession(currentTask);
+175: 4:                     if (!initResult) {
+176: 4:                         outputDiv.innerHTML = '<div class="result-placeholder" style="color:red">Server not responding. Is the app running?</div>';
+177: 4:                         return;
+178: 3:                     }
+179: 2:                 }
+180: 2: 
+181: 3:                     if (!ensureBackend()) {
+182: 3:                     outputDiv.innerHTML = '<div class="result-placeholder" style="color:orange">Flask backend not available. Start the server to run queries.</div>';
+183: 3:                     return;
+184: 2:                 }
+185: 2: 
+186: 3:                 const response = await fetch('/step', {
+187: 3:                     method: 'POST',
+188: 3:                     headers: { 'Content-Type': 'application/json' },
+189: 3:                     body: JSON.stringify({ sql_query: query })
+190: 2:                 });
+191: 2:                 
+192: 3:                 if (!response.ok) {
+193: 3:                     throw new Error('Server error: ' + response.status);
+194: 2:                 }
+195: 2:                 
+196: 2:                 const data = await response.json();
+197: 2:                 console.log('Query result:', data);
+198: 2: 
+199: 2:                 currentStep = data.steps || 0;
+200: 2:                 currentScore = data.total_reward || 0;
+201: 2:                 
+202: 2:                 document.getElementById('step-count').textContent = currentStep;
+203: 2:                 document.getElementById('total-score').textContent = Math.round(currentScore * 100) + '%';
+204: 2: 
+205: 3:                 if (data.error && !data.observation) {
+206: 3:                     outputDiv.className = 'result-box error';
+207: 3:                     outputDiv.textContent = 'Error: ' + data.error;
+208: 3:                     document.getElementById('grade-section').classList.add('hidden');
+209: 3:                     updateSessionStatus('Query error');
+210: 3:                 } else {
+211: 3:                     outputDiv.className = 'result-box success';
+212: 3:                     
+213: 4:                     if (data.observation && data.observation.rows && data.observation.rows.length > 0) {
+214: 4:                         let html = '<pre>';
+215: 5:                         data.observation.rows.forEach(row => {
+216: 5:                             html += JSON.stringify(row, null, 2) + '\\n';
+217: 4:                         });
+218: 4:                         html += '</pre>';
+219: 4:                         outputDiv.innerHTML = html;
+220: 4:                         
+221: 4:                         const rowsInfo = document.createElement('div');
+222: 4:                         rowsInfo.style.cssText = 'margin-top:12px;font-size:11px;color:var(--text3)';
+223: 4:                         rowsInfo.textContent = `${data.observation.row_count} rows returned in ${data.elapsed_ms}ms`;
+224: 4:                         outputDiv.appendChild(rowsInfo);
+225: 4:                     } else {
+226: 4:                         outputDiv.textContent = '(No results)';
+227: 3:                     }
+228: 3: 
+229: 4:                     if (data.criteria_results) {
+230: 4:                         showGrade(data);
+231: 3:                     }
+232: 3:                     
+233: 4:                     if (data.done) {
+234: 4:                         updateSessionStatus('Task completed!');
+235: 4:                     } else {
+236: 4:                         updateSessionStatus(`Step ${currentStep}/${maxSteps}`);
+237: 3:                     }
+238: 2:                 }
+239: 2:             } catch (e) {
+240: 2:                 console.error('Query error:', e);
+241: 2:                 outputDiv.className = 'result-box error';
+242: 2:                 outputDiv.textContent = 'Connection Error: ' + e.message + '\\n\\nIs the Flask server running?';
+243: 2:                 updateSessionStatus('Connection error');
+244: 1:             }
+245: 0:         }
+246: 0: 
+247: 1:         function showGrade(data) {
+248: 1:             const gradeSection = document.getElementById('grade-section');
+249: 1:             gradeSection.classList.remove('hidden');
+250: 1: 
+251: 1:             const score = Math.round((data.reward || 0) * 100);
+252: 1:             document.getElementById('grade-score').textContent = score + '%';
+253: 1:             document.getElementById('grade-fill').style.width = score + '%';
+254: 1: 
+255: 1:             const criteriaList = document.getElementById('criteria-list');
+256: 1:             criteriaList.innerHTML = (data.criteria_results || []).map(c => `
+257: 1:                 <div class="criteria-item">
+258: 1:                     <div class="criteria-check ${c.passed ? 'passed' : 'failed'}">
+259: 1:                         ${c.passed ? '\u2713' : '\u2717'}
+260: 1:                     </div>
+261: 1:                     <span>${c.label || c.name || 'Criterion'}</span>
+262: 1:                 </div>
+263: 1:             `).join('');
+264: 0:         }
+265: 0: 
+266: 1:         async function showHint() {
+267: 1:             if (!ensureBackend()) return;
+268: 2:             try {
+269: 2:                 const response = await fetch(`/api/hint/${currentTask}`);
+270: 2:                 const data = await response.json();
+271: 2:                 alert('Hint: ' + data.hint);
+272: 2:             } catch (e) {
+273: 2:                 console.error('Failed to get hint:', e);
+274: 1:             }
+275: 0:         }
+276: 0: 
+277: 1:         async function showAnswer() {
+278: 1:             if (!ensureBackend()) return;
+279: 2:             try {
+280: 2:                 const response = await fetch(`/api/answer/${currentTask}`);
+281: 2:                 const data = await response.json();
+282: 2:                 document.getElementById('query-input').value = data.answer;
+283: 2:             } catch (e) {
+284: 2:                 console.error('Failed to get answer:', e);
+285: 1:             }
+286: 0:         }
+287: 0: 
+288: 1:         async function askAI() {
+289: 1:             if (!ensureBackend()) return;
+290: 2:             try {
+291: 2:                 const response = await fetch(`/api/ai-hint/${currentTask}`);
+292: 2:                 const data = await response.json();
+293: 2:                 const hints = data.hints;
+294: 2:                 
+295: 2:                 let hintHtml = '<div style="padding: 12px; background: var(--bg3); border-radius: 8px; margin-top: 12px;">';
+296: 2:                 hintHtml += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 8px;">Progressive Hints:</div>';
+297: 2:                 
+298: 3:                 Object.values(hints).forEach((hint, i) => {
+299: 3:                     hintHtml += `<div style="margin: 6px 0; padding: 8px; background: var(--bg2); border-radius: 4px; font-size: 12px;">`;
+300: 3:                     hintHtml += `<span style="color: var(--teal);">Hint ${i+1}:</span> ${hint}`;
+301: 3:                     hintHtml += '</div>';
+302: 2:                 });
+303: 2:                 
+304: 2:                 hintHtml += '</div>';
+305: 2:                 
+306: 2:                 const outputDiv = document.getElementById('result-output');
+307: 2:                 outputDiv.innerHTML = hintHtml;
+308: 2:                 outputDiv.className = 'result-box';
+309: 2:                 
+310: 2:             } catch (e) {
+311: 2:                 console.error('AI hint error:', e);
+312: 1:             }
+313: 0:         }
+314: 0: 
+315: 1:         async function solveWithAI() {
+316: 1:             if (!ensureBackend()) return;
+317: 2:             try {
+318: 2:                 const outputDiv = document.getElementById('result-output');
+319: 2:                 outputDiv.innerHTML = '<div class="spinner"></div> AI is solving...';
+320: 2:                 
+321: 2:                 const response = await fetch(`/api/ai-solve/${currentTask}`);
+322: 2:                 const data = await response.json();
+323: 2:                 
+324: 2:                 let solveHtml = '<div style="padding: 12px; background: var(--bg3); border-radius: 8px;">';
+325: 2:                 solveHtml += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 12px;">\U0001f916 AI Solution</div>';
+326: 2:                 solveHtml += `<div style="margin-bottom: 12px;"><strong>Task:</strong> ${data.task_title}</div>`;
+327: 2:                 solveHtml += `<div style="margin-bottom: 12px;"><strong>Expected Score:</strong> <span style="color: var(--green);">${(data.expected_score * 100).toFixed(0)}%</span></div>`;
+328: 2:                 solveHtml += `<div style="margin-bottom: 12px; padding: 12px; background: var(--bg2); border-radius: 4px; font-family: monospace; font-size: 12px; color: var(--teal);">${data.query}</div>`;
+329: 2:                 solveHtml += `<div style="margin-bottom: 12px; font-size: 12px; color: var(--text2);">${data.explanation}</div>`;
+330: 2:                 solveHtml += `<button onclick="runAISolution('${data.query.replace(/'/g, "\\\\'")}')" style="padding: 10px 20px; background: var(--green); border: none; border-radius: 6px; color: white; cursor: pointer; font-weight: 600;">\u25b6 Run This Solution</button>`;
+331: 2:                 solveHtml += '</div>';
+332: 2:                 
+333: 2:                 outputDiv.innerHTML = solveHtml;
+334: 2:                 outputDiv.className = 'result-box';
+335: 2:                 
+336: 2:             } catch (e) {
+337: 2:                 console.error('AI solve error:', e);
+338: 2:                 outputDiv.innerHTML = '<div style="color: var(--red);">AI Error: ' + e.message + '</div>';
+339: 1:             }
+340: 0:         }
+341: 0: 
+342: 1:         function runAISolution(query) {
+343: 1:             document.getElementById('query-input').value = query;
+344: 1:             runQuery();
+345: 0:         }
+346: 0: 
+347: 1:         async function askAIChat() {
+348: 1:             const input = document.getElementById('ai-chat-input');
+349: 1:             const output = document.getElementById('ai-chat-output');
+350: 1:             const message = input.value.trim();
+351: 1:             
+352: 1:             if (!message) return;
+353: 1:             
+354: 1:             output.innerHTML = '<div class="spinner"></div> AI is thinking...';
+355: 1:             
+356: 2:             try {
+357: 3:                 const response = await fetch('/api/ai-chat', {
+358: 3:                     method: 'POST',
+359: 3:                     headers: { 'Content-Type': 'application/json' },
+360: 3:                     body: JSON.stringify({ message: message })
+361: 2:                 });
+362: 2:                 const data = await response.json();
+363: 2:                 
+364: 2:                 let html = '<div style="color: var(--teal); font-size: 12px; white-space: pre-wrap;">' + data.response.replace(/\\n/g, '<br>') + '</div>';
+365: 2:                 html += '<div style="margin-top: 12px; font-size: 11px; color: var(--text3);">Try these:</div>';
+366: 2:                 html += '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">';
+367: 3:                 data.suggestions.forEach(s => {
+368: 3:                     html += `<button onclick="document.getElementById('ai-chat-input').value='${s}';askAIChat();" style="padding: 4px 8px; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; color: var(--text2); font-size: 11px; cursor: pointer;">${s}</button>`;
+369: 2:                 });
+370: 2:                 html += '</div>';
+371: 2:                 
+372: 2:                 output.innerHTML = html;
+373: 2:                 input.value = '';
+374: 2:                 
+375: 2:             } catch (e) {
+376: 2:                 output.innerHTML = '<div style="color: var(--red); font-size: 12px;">Error: ' + e.message + '</div>';
+377: 1:             }
+378: 0:         }
+379: 0: 
+380: 1:         function loadSchema() {
+381: 1:             const grid = document.getElementById('schema-grid');
+382: 1:             grid.innerHTML = Object.entries(SCHEMA_DATA).map(([name, table]) => `
+383: 1:                 <div class="table-card">
+384: 1:                     <div class="table-header">
+385: 1:                         <div class="table-name">${name}</div>
+386: 1:                     </div>
+387: 1:                     <div class="table-cols">
+388: 1:                         ${(table.columns || []).map(col => `
+389: 1:                             <div class="col-item">
+390: 1:                                 <span class="col-name">${col.name}</span>
+391: 1:                                 <span class="col-type">${col.type}</span>
+392: 1:                                 ${col.pk ? '<span class="badge">PK</span>' : ''}
+393: 1:                                 ${col.fk ? '<span class="badge">FK</span>' : ''}
+394: 1:                             </div>
+395: 1:                         `).join('')}
+396: 1:                     </div>
+397: 1:                 </div>
+398: 1:             `).join('');
+399: 0:         }
+400: 0: 
+401: 1:         function loadStats() {
+402: 2:             if (!BACKEND_AVAILABLE) {
+403: 2:                 document.getElementById('stat-tasks').textContent = String(taskIds.length);
+404: 2:                 document.getElementById('stat-tables').textContent = '6';
+405: 2:                 document.getElementById('stat-rows').textContent = '100+';
+406: 2:                 document.getElementById('stat-revenue').textContent = '$5.8k';
+407: 2:                 return;
+408: 1:             }
+409: 1:             fetch('/api/stats')
+410: 1:                 .then(r => r.json())
+411: 2:                 .then(data => {
+412: 2:                     document.getElementById('stat-tasks').textContent = '20';
+413: 2:                     document.getElementById('stat-tables').textContent = '6';
+414: 2:                     document.getElementById('stat-rows').textContent = String((data.total_employees || 0) + (data.total_customers || 0) + 8);
+415: 2:                     document.getElementById('stat-revenue').textContent = '$' + ((data.total_revenue || 0) / 1000).toFixed(1) + 'k';
+416: 1:                 })
+417: 2:                 .catch(() => {
+418: 2:                     document.getElementById('stat-revenue').textContent = '$5.8k';
+419: 1:                 });
+420: 1: 
+421: 2:         function scrollToEditor() {
+422: 2:             document.getElementById('editor-section').scrollIntoView({ behavior: 'smooth' });
+423: 1:         }
+424: 1: 
+425: 1:         // AI-powered features
+426: 2:         async function explainQuery() {
+427: 2:             const query = document.getElementById('query-input').value.trim();
+428: 3:             if (!query) {
+429: 3:                 alert('Please enter a query first');
+430: 3:                 return;
+431: 2:             }
+432: 2:             
+433: 2:             const outputDiv = document.getElementById('result-output');
+434: 2:             outputDiv.innerHTML = '<div class="spinner"></div> AI is analyzing your query...';
+435: 2:             
+436: 3:             try {
+437: 4:                 const response = await fetch('/api/explain-query', {
+438: 4:                     method: 'POST',
+439: 4:                     headers: { 'Content-Type': 'application/json' },
+440: 4:                     body: JSON.stringify({ query: query })
+441: 3:                 });
+442: 3:                 const data = await response.json();
+443: 3:                 
+444: 3:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+445: 3:                 html += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\U0001f916 AI Query Explanation</div>';
+446: 3:                 html += '<div style="margin-bottom: 12px; padding: 8px; background: var(--bg2); border-radius: 4px; font-family: monospace; font-size: 12px; color: var(--teal);">' + data.query + '</div>';
+447: 3:                 html += '<div style="margin-bottom: 8px; font-size: 12px;"><strong>Complexity:</strong> <span style="color: ' + (data.complexity === 'Advanced' ? 'var(--amber)' : 'var(--green)') + ';">' + data.complexity + '</span></div>';
+448: 3:                 html += '<div style="font-size: 12px;"><strong>What this query does:</strong></div>';
+449: 4:                 data.explanation.forEach((exp, i) => {
+450: 4:                     html += '<div style="margin: 6px 0; padding: 6px 8px; background: var(--bg2); border-radius: 4px; border-left: 3px solid var(--teal); font-size: 12px;">' + exp + '</div>';
+451: 3:                 });
+452: 3:                 html += '</div>';
+453: 3:                 
+454: 3:                 outputDiv.innerHTML = html;
+455: 3:                 outputDiv.className = 'result-box';
+456: 3:             } catch (e) {
+457: 3:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+458: 2:             }
+459: 1:         }
+460: 1: 
+461: 2:         async function analyzeError() {
+462: 2:             if (!ensureBackend()) return;
+463: 2:             const errorMsg = prompt('Enter the SQL error message:');
+464: 2:             if (!errorMsg) return;
+465: 2:             
+466: 2:             const outputDiv = document.getElementById('result-output');
+467: 2:             outputDiv.innerHTML = '<div class="spinner"></div> AI is analyzing error...';
+468: 2:             
+469: 3:             try {
+470: 4:                 const response = await fetch('/api/analyze-error', {
+471: 4:                     method: 'POST',
+472: 4:                     headers: { 'Content-Type': 'application/json' },
+473: 4:                     body: JSON.stringify({ error: errorMsg })
+474: 3:                 });
+475: 3:                 const data = await response.json();
+476: 3:                 
+477: 3:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+478: 3:                 html += '<div style="color: var(--red); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\U0001f50d AI Error Analysis</div>';
+479: 4:                 data.analysis.forEach(item => {
+480: 4:                     html += '<div style="margin-bottom: 12px; padding: 12px; background: var(--bg2); border-radius: 4px;">';
+481: 4:                     html += '<div style="color: var(--red); font-weight: 600; margin-bottom: 6px;">' + item.error + '</div>';
+482: 4:                     html += '<div style="font-size: 12px; margin-bottom: 4px;"><strong>Cause:</strong> ' + item.cause + '</div>';
+483: 4:                     html += '<div style="font-size: 12px; margin-bottom: 4px;"><strong>Solution:</strong> ' + item.solution + '</div>';
+484: 4:                     html += '<div style="font-size: 11px; color: var(--teal);"><strong>Example:</strong> ' + item.example + '</div>';
+485: 4:                     html += '</div>';
+486: 3:                 });
+487: 3:                 html += '</div>';
+488: 3:                 
+489: 3:                 outputDiv.innerHTML = html;
+490: 3:                 outputDiv.className = 'result-box';
+491: 3:             } catch (e) {
+492: 3:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+493: 2:             }
+494: 1:         }
+495: 1: 
+496: 2:         async function showQuerySuggestions() {
+497: 2:             if (!ensureBackend()) return;
+498: 2:             const outputDiv = document.getElementById('result-output');
+499: 2:             outputDiv.innerHTML = '<div class="spinner"></div> AI is generating suggestions...';
+500: 2:             
+501: 3:             try {
+502: 4:                 const response = await fetch('/api/suggest-queries', {
+503: 4:                     method: 'POST',
+504: 4:                     headers: { 'Content-Type': 'application/json' },
+505: 4:                     body: JSON.stringify({ table: 'all' })
+506: 3:                 });
+507: 3:                 const data = await response.json();
+508: 3:                 
+509: 3:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+510: 3:                 html += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\U0001f4a1 AI Suggested Queries</div>';
+511: 4:                 data.suggestions.forEach((sug, i) => {
+512: 4:                     html += '<div style="margin-bottom: 12px; padding: 10px; background: var(--bg2); border-radius: 4px;">';
+513: 4:                     html += '<div style="font-size: 11px; color: var(--text3); margin-bottom: 4px;">' + sug.description + '</div>';
+514: 4:                     html += '<div style="font-family: monospace; font-size: 11px; color: var(--teal); margin-bottom: 6px;">' + sug.query + '</div>';
+515: 4:                     html += '<button onclick="document.getElementById(\\'query-input\\').value=\\'' + sug.query.replace(/'/g, "\\\\'") + '\\'" style="padding: 4px 8px; background: var(--green); border: none; border-radius: 4px; color: white; font-size: 10px; cursor: pointer;">Use This</button>';
+516: 4:                     html += '</div>';
+517: 4:                 });
+518: 4:                 html += '</div>';
+519: 4:                 
+520: 4:                 outputDiv.innerHTML = html;
+521: 4:                 outputDiv.className = 'result-box';
+522: 4:             } catch (e) {
+523: 4:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+524: 4:             }
+525: 4:         }
+526: 4: 
+527: 4:         async function optimizeQuery() {
+528: 4:             if (!ensureBackend()) return;
+529: 4:             const query = document.getElementById('query-input').value.trim();
+530: 4:             if (!query) {
+531: 4:                 alert('Please enter a query first');
+532: 4:                 return;
+533: 4:             }
+534: 4:             
+535: 4:             const outputDiv = document.getElementById('result-output');
+536: 4:             outputDiv.innerHTML = '<div class="spinner"></div> AI is optimizing your query...';
+537: 4:             
+538: 4:             try {
+539: 4:                 const response = await fetch('/api/optimize-query', {
+540: 4:                     method: 'POST',
+541: 4:                     headers: { 'Content-Type': 'application/json' },
+542: 4:                     body: JSON.stringify({ query: query })
+543: 4:                 });
+544: 4:                 const data = await response.json();
+545: 4:                 
+546: 4:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+547: 4:                 html += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\u26a1 AI Optimization Tips</div>';
+548: 4:                 data.optimizations.forEach(tip => {
+549: 4:                     if (tip.issue !== '-') {
+550: 4:                         html += '<div style="margin-bottom: 10px; padding: 10px; background: var(--bg2); border-radius: 4px; border-left: 3px solid var(--amber);">';
+551: 4:                         html += '<div style="color: var(--amber); font-weight: 600; font-size: 12px; margin-bottom: 4px;">' + tip.issue + '</div>';
+552: 4:                         html += '<div style="font-size: 11px; color: var(--text3); margin-bottom: 4px;">' + tip.problem + '</div>';
+553: 4:                         html += '<div style="font-size: 11px; color: var(--green); margin-bottom: 4px;"><strong>Tip:</strong> ' + tip.suggestion + '</div>';
+554: 4:                         html += '<div style="font-size: 10px; color: var(--teal);"><strong>Example:</strong> ' + tip.example + '</div>';
+555: 4:                         html += '</div>';
+556: 4:                     }
+557: 4:                 });
+558: 4:                 html += '</div>';
+559: 4:                 
+560: 4:                 outputDiv.innerHTML = html;
+561: 4:                 outputDiv.className = 'result-box';
+562: 4:             } catch (e) {
+563: 4:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+564: 4:             }
+565: 4:         }
+566: 4: 
+567: 4:         async function showLearningPath() {
+568: 4:             if (!ensureBackend()) return;
+569: 4:             const outputDiv = document.getElementById('result-output');
+570: 4:             outputDiv.innerHTML = '<div class="spinner"></div> AI is building your learning path...';
+571: 4:             
+572: 4:             try {
+573: 4:                 const response = await fetch('/api/learning-path');
+574: 4:                 const data = await response.json();
+575: 4:                 
+576: 4:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+577: 4:                 html += '<div style="color: var(--gold); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\U0001f4da AI Learning Path</div>';
+578: 4:                 html += '<div style="font-size: 11px; color: var(--text3); margin-bottom: 16px;">Total estimated time: ' + data.total_time + '</div>';
+579: 4:                 data.learning_path.forEach(step => {
+580: 4:                     const colors = {Easy: 'var(--green)', Medium: 'var(--amber)', Hard: 'var(--red)', Expert: 'var(--purple)'};
+581: 4:                     html += '<div style="margin-bottom: 12px; padding: 12px; background: var(--bg2); border-radius: 4px; border-left: 4px solid ' + colors[step.difficulty] + ';">';
+582: 4:                     html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">';
+583: 4:                     html += '<span style="font-weight: 600; font-size: 12px;">Step ' + step.step + ': ' + step.title + '</span>';
+584: 4:                     html += '<span style="font-size: 10px; padding: 2px 6px; background: ' + colors[step.difficulty] + '; border-radius: 3px; color: white;">' + step.difficulty + '</span>';
+585: 4:                     html += '</div>';
+586: 4:                     html += '<div style="font-size: 11px; color: var(--text2); margin-bottom: 6px;">' + step.description + '</div>';
+587: 4:                     html += '<div style="font-size: 10px; color: var(--teal);"><strong>Concepts:</strong> ' + step.concepts.join(', ') + '</div>';
+588: 4:                     html += '<div style="font-size: 10px; color: var(--text3); margin-top: 4px;"><strong>Time:</strong> ' + step.estimated_time + '</div>';
+589: 4:                     html += '<button onclick="switchTask(\\'' + step.task_id + '\\')" style="margin-top: 8px; padding: 4px 10px; background: var(--teal); border: none; border-radius: 4px; color: var(--bg); font-size: 10px; cursor: pointer;">Start Task</button>';
+590: 4:                     html += '</div>';
+591: 4:                 });
+592: 4:                 html += '</div>';
+593: 4:                 
+594: 4:                 outputDiv.innerHTML = html;
+595: 4:                 outputDiv.className = 'result-box';
+596: 4:             } catch (e) {
+597: 4:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+598: 4:             }
+599: 4:         }
+600: 4: 
+601: 4:         async function askAITutor() {
+602: 4:             if (!ensureBackend()) return;
+603: 4:             const message = prompt('Ask the AI Tutor anything about SQL:');
+604: 4:             if (!message) return;
+605: 4:             
+606: 4:             const outputDiv = document.getElementById('result-output');
+607: 4:             outputDiv.innerHTML = '<div class="spinner"></div> AI Tutor is thinking...';
+608: 4:             
+609: 4:             try {
+610: 4:                 const response = await fetch('/api/ai-tutor', {
+611: 4:                     method: 'POST',
+612: 4:                     headers: { 'Content-Type': 'application/json' },
+613: 4:                     body: JSON.stringify({ message: message })
+614: 4:                 });
+615: 4:                 const data = await response.json();
+616: 4:                 
+617: 4:                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
+618: 4:                 html += '<div style="color: var(--teal); font-weight: 600; margin-bottom: 12px; font-size: 14px;">\U0001f916 AI SQL Tutor</div>';
+619: 4:                 html += '<div style="font-size: 11px; color: var(--text3); margin-bottom: 12px; padding: 8px; background: var(--bg2); border-radius: 4px;"><strong>You asked:</strong> ' + data.message + '</div>';
+620: 4:                 data.tutor_response.forEach(res => {
+621: 4:                     html += '<div style="margin-bottom: 12px; padding: 12px; background: var(--bg2); border-radius: 4px;">';
+622: 4:                     html += '<div style="color: var(--gold); font-weight: 600; font-size: 12px; margin-bottom: 6px;">' + res.topic + '</div>';
+623: 4:                     html += '<div style="font-size: 11px; color: var(--text2); margin-bottom: 6px;">' + res.explanation + '</div>';
+624: 4:                     if (res.tips) {
+625: 4:                         html += '<div style="font-size: 10px;"><strong>Tips:</strong></div>';
+626: 4:                         res.tips.forEach(t => {
+627: 4:                             html += '<div style="font-size: 10px; color: var(--text3); margin-left: 8px;">\u2022 ' + t + '</div>';
+628: 4:                         });
+629: 4:                     }
+630: 4:                     if (res.example) {
+631: 4:                         html += '<div style="font-size: 10px; color: var(--teal); margin-top: 4px;"><strong>Example:</strong> ' + res.example + '</div>';
+632: 4:                     }
+633: 4:                     html += '</div>';
+634: 4:                 });
+635: 4:                 html += '</div>';
+636: 4:                 
+637: 4:                 outputDiv.innerHTML = html;
+638: 4:                 outputDiv.className = 'result-box';
+639: 4:             } catch (e) {
+640: 4:                 outputDiv.innerHTML = '<div style="color: var(--red);">Error: ' + e.message + '</div>';
+641: 4:             }
+642: 4:         }
+643: 4: 
+644: 4:         document.addEventListener('keydown', e => {
+645: 4:             if (e.ctrlKey && e.key === 'Enter') {
+646: 4:                 runQuery();
+647: 4:             }
+648: 4:         });
+649: 4: 
+650: 4:         window.addEventListener('load', init);
+651: 4:     
+final count: 4
