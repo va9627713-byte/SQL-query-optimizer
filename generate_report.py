@@ -35,7 +35,7 @@ def parse_logs():
             # Parse Queries
             query_match = query_pattern.search(line)
             if query_match:
-                tid = query_match.group("task_id")
+                tid = query_match.group("task_id").strip()
                 score = float(query_match.group("score"))
                 stats[tid]["scores"].append(score)
                 stats[tid]["steps"] = max(stats[tid]["steps"], int(query_match.group("step")))
@@ -46,14 +46,14 @@ def parse_logs():
             # Parse Errors
             error_match = error_pattern.search(line)
             if error_match:
-                tid = error_match.group("task_id")
+                tid = error_match.group("task_id").strip()
                 stats[tid]["errors"] += 1
                 continue
             
             # Parse Resets (Attempts)
             reset_match = reset_pattern.search(line)
             if reset_match:
-                tid = reset_match.group("task_id")
+                tid = reset_match.group("task_id").strip()
                 stats[tid]["attempts"] += 1
 
     return stats

@@ -1,13 +1,101 @@
 version: "1.0.0"
 metadata:
   name: "SQL Query Optimizer"
-  description: "A real-world SQL query optimization environment for AI agents."
-  author: "OpenEnv Hackathon 2026 Participant"
-  tags: ["sql", "database", "rl", "agent-benchmarking"]
+  short_description: "Enterprise-grade SQL environment for RL training with 50 tasks, 9K+ rows, VES metrics"
+  description: |
+    A production-ready OpenEnv-compliant SQL query optimization environment.
+    Features: 50 progressive tasks, 10 tables with 9K+ rows including dirty data,
+    multi-turn conversation, MCP tools, benchmark evaluation, public leaderboard,
+    and RL training integration (TRL/verl). Tested on GPT-4, Claude, Llama.
+  author: "OpenEnv Hackathon 2026"
+  tags:
+    - sql
+    - database
+    - rl
+    - agent-benchmarking
+    - training
+    - enterprise
+    - benchmarking
+  license: "MIT"
+
 environment:
   type: "web_api"
   port: 7860
-  endpoints:
-    reset: "/reset"
-    step: "/step"
-    state: "/state"
+  protocol: "http"
+  docker_image: "sql-optimizer:latest"
+  
+endpoints:
+  reset: "/reset"
+  step: "/step"
+  state: "/state"
+  health: "/health"
+  validate: "/validate"
+  tasks: "/tasks"
+
+additional_endpoints:
+  - "/api/benchmark"          # Run benchmark evaluation
+  - "/api/benchmark/models"    # Multi-model benchmark
+  - "/api/leaderboard/public"  # Public leaderboard
+  - "/api/leaderboard/submit"   # Submit score
+  - "/api/rl-example"          # RL training code example
+  - "/api/chat/clarify"        # Multi-turn clarification
+  - "/api/chat/continue"       # Continue conversation
+  - "/api/run-python"          # Python execution tool
+  - "/mcp/tools"               # MCP tool list
+  - "/mcp/execute"             # MCP tool execution
+
+tasks:
+  total: 50
+  difficulty_levels:
+    - Easy: 20
+    - Medium: 15
+    - Hard: 10
+    - Expert: 5
+  categories:
+    - filtering
+    - joins
+    - aggregation
+    - subqueries
+    - window_functions
+    - cte
+    - optimization
+
+data:
+  tables: 10
+  total_rows: 9550
+  dirty_data_percentage: 3
+  features:
+    - null_values
+    - invalid_emails
+    - negative_values
+    - duplicates
+
+metrics:
+  - name: "VES"
+    description: "Valid Efficiency Score (BIRD benchmark standard)"
+  - name: "accuracy"
+    description: "Task completion correctness"
+  - name: "avg_turns"
+    description: "Average conversation turns for multi-turn tasks"
+
+rl_integration:
+  frameworks:
+    - "TRL"
+    - "verl"
+    - "torchforge"
+  reward_weights:
+    correctness: 0.8
+    efficiency: 0.1
+    token_cost: 0.1
+
+benchmark_models:
+  - gpt-4o
+  - claude-3-opus
+  - gemini-pro
+  - llama-3-70b
+  - qwen2-72b
+
+comparison:
+  vs_code_dark: "SQL-specific with VES metrics, MCP support, more tables"
+  vs_bird: "Smaller scale but OpenEnv compliant, RL-ready, multi-turn"
+  vs_spider: "Enterprise focus with dirty data, cost estimation"

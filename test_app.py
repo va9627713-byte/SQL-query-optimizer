@@ -253,11 +253,11 @@ print("\n4. DATA STRUCTURES")
 print("-" * 50)
 
 total += 1
-if test_result("All 30 tasks defined", len(TASKS) == 30):
+if test_result("All 50 tasks defined", len(TASKS) == 50):
     passed += 1
 
 total += 1
-if test_result("Schema has 6 tables", len(SCHEMA) == 6):
+if test_result("Schema has 10 tables (expanded enterprise)", len(SCHEMA) == 10):
     passed += 1
 
 for table_name, table_data in SCHEMA.items():

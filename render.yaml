@@ -1,0 +1,22 @@
+# render.yaml - Render.com Deployment Configuration
+# Deploy to: https://render.com
+
+services:
+  - type: web
+    name: sql-optimizer
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    plan: free
+    autoDeploy: true
+    
+    # Environment variables (set in Render dashboard)
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: HF_TOKEN
+        sync: false  # Set in Render dashboard
+      - key: MODEL_NAME
+        value: gpt-4o-mini
+      - key: API_BASE_URL
+        value: https://api.openai.com/v1

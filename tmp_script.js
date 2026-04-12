@@ -39,6 +39,15 @@
         const BACKEND_AVAILABLE = tasksJson.backend && schemaJson.backend;
         const taskIds = Object.keys(TASKS_DATA);
         
+        // Improved API_BASE detection
+        let API_BASE = '';
+        if (!BACKEND_AVAILABLE) {
+            // Fallback to localhost:7860 if we're not being served by the Flask app itself
+            // Use the current hostname (127.0.0.1 or localhost) to maintain origin consistency
+            const currentHost = window.location.hostname || '127.0.0.1';
+            API_BASE = (window.location.port !== '7860') ? `http://${currentHost}:7860` : '';
+        }
+
         console.log('Tasks loaded:', taskIds);
         console.log('Available tasks:', JSON.stringify(TASKS_DATA, null, 2));
         
@@ -50,22 +59,138 @@
 
         function init() {
             console.log('Initializing app...');
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.body.setAttribute('data-theme', savedTheme);
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            if (themeBtn) themeBtn.innerHTML = savedTheme === 'dark' ? '🌙' : '☀️';
+
             document.getElementById('stat-tasks').textContent = taskIds.length;
             loadSchema();
             loadStats();
+            loadHistory();
+            loadLeaderboard();
             loadTask('task_1');
             console.log('App initialized with', taskIds.length, 'tasks');
         }
 
-        async function initializeSession(taskId) {
-            if (!BACKEND_AVAILABLE) {
-                return null;
-            }
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme') || 'dark';
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('theme', nextTheme);
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            if (themeBtn) themeBtn.innerHTML = nextTheme === 'dark' ? '🌙' : '☀️';
+        }
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('main-nav');
+            if (nav) nav.classList.toggle('mobile-active');
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(tabId + '-tab');
+            if (target) target.classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const link = document.querySelector(`[onclick*="showTab('${tabId}')"]`);
+            if (link) link.classList.add('active');
+        }
+
+        async function loadLeaderboard() {
+            if (!ensureBackend()) return;
             try {
-                console.log('Initializing session for:', taskId);
-                const response = await fetch('/reset', {
+                const response = await fetch(`${API_BASE}/api/leaderboard`, {
+                    credentials: (API_BASE === '') ? 'same-origin' : 'include'
+                });
+                const data = await response.json();
+                const list = document.getElementById('leaderboard-list');
+                if (list && data.entries) {
+                    list.innerHTML = data.entries.map(e => `
+                        <div class="leaderboard-item d-flex justify-content-between p-2 border-bottom">
+                            <span>${e.rank}. <strong>${e.username}</strong></span>
+                            <span class="text-teal">${e.xp} XP</span>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) { console.error('Leaderboard load failed:', e); }
+        }
+
+        let currentTutorialStep = 0;
+        let currentTutorialId = '';
+
+        async function loadTutorial(tutorialId) {
+            if (!ensureBackend()) return;
+            currentTutorialId = tutorialId;
+            currentTutorialStep = 0;
+            try {
+                const response = await fetch(`${API_BASE}/api/tutorial/${tutorialId}`);
+                const data = await response.json();
+                renderTutorialStep(data, 0);
+                showTab('tutorials');
+            } catch (e) { console.error('Tutorial load failed:', e); }
+        }
+
+        function renderTutorialStep(tutorial, stepIndex) {
+            const step = tutorial.steps[stepIndex];
+            const container = document.getElementById('tutorial-content');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="p-3 bg-dark-2 rounded border border-secondary">
+                    <h5>${tutorial.title} - Step ${stepIndex + 1}</h5>
+                    <p class="text-light">${step.instruction}</p>
+                    <input type="text" id="tutorial-answer" class="form-control bg-dark text-teal mb-2" placeholder="Enter SQL...">
+                    <button class="btn btn-teal btn-sm" onclick="checkTutorialStep()">Check Answer</button>
+                    <div id="tutorial-feedback" class="mt-2 small"></div>
+                </div>`;
+        }
+
+        async function checkTutorialStep() {
+            const answer = document.getElementById('tutorial-answer').value.trim();
+            const feedback = document.getElementById('tutorial-feedback');
+            try {
+                const response = await fetch(`${API_BASE}/api/tutorial-check`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tutorial_id: currentTutorialId, step_index: currentTutorialStep, answer: answer })
+                });
+                const data = await response.json();
+                if (data.correct) {
+                    feedback.innerHTML = `<span class="text-green">Correct! ${data.explanation}</span>`;
+                    if (!data.is_last_step) { currentTutorialStep++; setTimeout(() => loadTutorial(currentTutorialId), 1500); }
+                } else { feedback.innerHTML = `<span class="text-red">Try again! Hint: ${data.explanation || 'Check syntax'}</span>`; }
+            } catch (e) { console.error(e); }
+        }
+
+        async function initializeSession(taskId) {
+            // Pre-check: Is the backend even up?
+            try {
+                const ping = await fetch(`${API_BASE}/health`, { method: 'GET' });
+                if (!ping.ok) throw new Error('Backend unhealthy');
+            } catch (e) {
+                console.error('Backend reachability check failed:', e);
+                updateSessionStatus('Backend Connection Refused');
+                document.getElementById('result-output').innerHTML = 
+                    '<div class="result-placeholder" style="color:var(--red); border: 1px solid var(--red); padding: 20px; border-radius: 8px;">' +
+                    '<h3 style="margin-top:0">🔌 Connection Refused</h3>' +
+                    '<p>The frontend cannot reach the Flask backend at <code>' + (API_BASE || window.location.origin) + '</code>.</p>' +
+                    '<p><strong>How to fix:</strong><br>' +
+                    '1. Open your terminal/command prompt.<br>' +
+                    '2. Run: <code>python app.py</code><br>' +
+                    '3. Refresh this page.</p></div>';
+                return null;
+            }
+
+            const targetUrl = `${API_BASE}/reset`;
+            try {
+                console.log('Initializing session for:', taskId);
+                const response = await fetch(targetUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
                     body: JSON.stringify({ task_id: taskId })
                 });
                 
@@ -90,7 +215,9 @@
         }
 
         function ensureBackend() {
-            if (BACKEND_AVAILABLE) return true;
+            // If we are not on the same origin and API_BASE is just a string, 
+            // we consider the backend "potentially" available via CORS.
+            if (BACKEND_AVAILABLE || API_BASE !== '') return true;
             updateSessionStatus('Backend unavailable');
             document.getElementById('result-output').innerHTML = '<div class="result-placeholder" style="color:orange">Flask backend not available. Start the app and open via its server URL.</div>';
             return false;
@@ -110,6 +237,52 @@
             loadTask(taskId);
         }
 
+        function clearQuery() {
+            const input = document.getElementById('query-input');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        async function resetCurrentTask() {
+            if (!ensureBackend()) return;
+
+            const confirmed = confirm("Are you sure you want to reset this task? Your current query and progress will be cleared.");
+            if (!confirmed) return;
+
+            console.log('Resetting current task session:', currentTask);
+            // loadTask handles UI resets, clears the query, and triggers initializeSession
+            await loadTask(currentTask);
+        }
+
+        async function loadHistory() {
+            // Try to load history if either backend is confirmed or we have an API_BASE
+            if (!BACKEND_AVAILABLE && !API_BASE) return;
+            try {
+                const response = await fetch(`${API_BASE}/api/history`, {
+                    method: 'GET',
+                    credentials: (API_BASE === '') ? 'same-origin' : 'include'
+                });
+                const data = await response.json();
+                const historyList = document.getElementById('history-list');
+                if (historyList && data.history) {
+                    if (data.history.length === 0) {
+                        historyList.innerHTML = '<div class="text-muted p-3">No history yet. Run some queries!</div>';
+                    } else {
+                        historyList.innerHTML = data.history.map(h => `
+                            <div class="history-item mb-2 p-2 border-bottom">
+                                <div class="d-flex justify-content-between font-weight-bold"><span>${h.task_id}</span> <span>${(h.score * 100).toFixed(0)}%</span></div>
+                                <code class="small text-teal d-block">${h.query}</code>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (e) {
+                console.error('History load failure:', e);
+            }
+        }
+
         async function loadTask(taskId) {
             currentTask = taskId;
             const task = TASKS_DATA[taskId];
@@ -121,6 +294,7 @@
                 return;
             }
             
+            // Invalidate current session to prevent queries being sent before backend reset
             sessionInitialized = false;
             maxSteps = task.max_steps || 5;
             document.getElementById('max-steps').textContent = maxSteps;
@@ -130,13 +304,17 @@
             currentStep = 0;
             updateSessionStatus('Initializing ' + taskId + '...');
 
+            // Always show the task metadata (the "old" information)
+            const titleDisplay = document.getElementById('task-title-display');
+            if (titleDisplay) titleDisplay.textContent = task.title + ' (' + task.difficulty + ')';
+            const descDisplay = document.getElementById('task-description-display');
+            if (descDisplay) descDisplay.textContent = task.description;
+            const contextDisplay = document.getElementById('task-context-display');
+            if (contextDisplay) contextDisplay.textContent = task.real_world_context || "";
+
             if (!BACKEND_AVAILABLE) {
                 document.getElementById('query-input').value = '';
                 document.getElementById('grade-section').classList.add('hidden');
-                const titleDisplay = document.getElementById('task-title-display');
-                if (titleDisplay) {
-                    titleDisplay.textContent = task.title + ' (' + task.difficulty + ')';
-                }
                 document.getElementById('result-output').innerHTML = '<div class="result-placeholder" style="color:orange">Flask backend not available. Run app.py and open the app through its server URL, not Go Live.</div>';
                 return;
             }
@@ -146,10 +324,6 @@
             if (result) {
                 document.getElementById('query-input').value = '';
                 document.getElementById('grade-section').classList.add('hidden');
-                const titleDisplay = document.getElementById('task-title-display');
-                if (titleDisplay) {
-                    titleDisplay.textContent = task.title + ' (' + task.difficulty + ')';
-                }
                 document.getElementById('result-output').innerHTML = '<div class="result-placeholder">Write your SQL query for ' + task.title + '</div>';
                 updateSessionStatus(task.difficulty + ' - Ready');
             } else {
@@ -178,14 +352,15 @@
                     }
                 }
 
-                    if (!ensureBackend()) {
+                if (!ensureBackend()) {
                     outputDiv.innerHTML = '<div class="result-placeholder" style="color:orange">Flask backend not available. Start the server to run queries.</div>';
                     return;
                 }
 
-                const response = await fetch('/step', {
+                const response = await fetch(`${API_BASE}/step`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    credentials: (API_BASE === '') ? 'same-origin' : 'include',
                     body: JSON.stringify({ sql_query: query })
                 });
                 
@@ -196,8 +371,14 @@
                 const data = await response.json();
                 console.log('Query result:', data);
 
-                currentStep = data.steps || 0;
-                currentScore = data.total_reward || 0;
+                // Handle different response structures for reliability
+                if (data.info) {
+                    currentStep = data.info.steps || data.steps || 0;
+                    currentScore = data.info.total_reward || data.reward || 0;
+                } else {
+                    currentStep = data.steps || 0;
+                    currentScore = data.reward || 0;
+                }
                 
                 document.getElementById('step-count').textContent = currentStep;
                 document.getElementById('total-score').textContent = Math.round(currentScore * 100) + '%';
@@ -211,17 +392,30 @@
                     outputDiv.className = 'result-box success';
                     
                     if (data.observation && data.observation.rows && data.observation.rows.length > 0) {
-                        let html = '<pre>';
+                        const cols = data.observation.columns;
+                        let html = '<div class="table-container"><table class="result-table">';
+                        html += '<thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead>';
+                        html += '<tbody>';
                         data.observation.rows.forEach(row => {
-                            html += JSON.stringify(row, null, 2) + '\n';
+                            html += '<tr>' + cols.map(c => `<td>${row[c] !== null ? row[c] : '<span class="null">NULL</span>'}</td>`).join('') + '</tr>';
                         });
-                        html += '</pre>';
+                        html += '</tbody></table></div>';
                         outputDiv.innerHTML = html;
                         
                         const rowsInfo = document.createElement('div');
                         rowsInfo.style.cssText = 'margin-top:12px;font-size:11px;color:var(--text3)';
                         rowsInfo.textContent = `${data.observation.row_count} rows returned in ${data.elapsed_ms}ms`;
                         outputDiv.appendChild(rowsInfo);
+                        
+                        if (data.observation.query_plan && data.observation.query_plan.length > 0) {
+                            const planBtn = document.createElement('button');
+                            planBtn.textContent = 'View Execution Plan';
+                            planBtn.className = 'btn-small-outline';
+                            planBtn.onclick = () => {
+                                alert("Query Plan:\n" + data.observation.query_plan.map(p => `- ${p.detail}`).join('\n'));
+                            };
+                            outputDiv.appendChild(planBtn);
+                        }
                     } else {
                         outputDiv.textContent = '(No results)';
                     }
@@ -232,6 +426,7 @@
                     
                     if (data.done) {
                         updateSessionStatus('Task completed!');
+                        loadHistory(); // Refresh history when task finishes
                     } else {
                         updateSessionStatus(`Step ${currentStep}/${maxSteps}`);
                     }
@@ -266,7 +461,7 @@
         async function showHint() {
             if (!ensureBackend()) return;
             try {
-                const response = await fetch(`/api/hint/${currentTask}`);
+                const response = await fetch(`${API_BASE}/api/hint/${currentTask}`);
                 const data = await response.json();
                 alert('Hint: ' + data.hint);
             } catch (e) {
@@ -277,7 +472,7 @@
         async function showAnswer() {
             if (!ensureBackend()) return;
             try {
-                const response = await fetch(`/api/answer/${currentTask}`);
+                const response = await fetch(`${API_BASE}/api/answer/${currentTask}`);
                 const data = await response.json();
                 document.getElementById('query-input').value = data.answer;
             } catch (e) {
@@ -288,7 +483,7 @@
         async function askAI() {
             if (!ensureBackend()) return;
             try {
-                const response = await fetch(`/api/ai-hint/${currentTask}`);
+                const response = await fetch(`${API_BASE}/api/hint/${currentTask}`);
                 const data = await response.json();
                 const hints = data.hints;
                 
@@ -318,7 +513,7 @@
                 const outputDiv = document.getElementById('result-output');
                 outputDiv.innerHTML = '<div class="spinner"></div> AI is solving...';
                 
-                const response = await fetch(`/api/ai-solve/${currentTask}`);
+                const response = await fetch(`${API_BASE}/api/ai-solve/${currentTask}`);
                 const data = await response.json();
                 
                 let solveHtml = '<div style="padding: 12px; background: var(--bg3); border-radius: 8px;">';
@@ -354,14 +549,14 @@
             output.innerHTML = '<div class="spinner"></div> AI is thinking...';
             
             try {
-                const response = await fetch('/api/ai-chat', {
+                const response = await fetch(`${API_BASE}/api/ai-tutor`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ message: message })
                 });
                 const data = await response.json();
                 
-                let html = '<div style="color: var(--teal); font-size: 12px; white-space: pre-wrap;">' + data.response.replace(/\n/g, '<br>') + '</div>';
+                let html = '<div style="color: var(--teal); font-size: 12px; white-space: pre-wrap;">' + (data.response || "I'm here to help with your SQL queries!").replace(/\n/g, '<br>') + '</div>';
                 html += '<div style="margin-top: 12px; font-size: 11px; color: var(--text3);">Try these:</div>';
                 html += '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">';
                 data.suggestions.forEach(s => {
@@ -406,7 +601,7 @@
                 document.getElementById('stat-revenue').textContent = '$5.8k';
                 return;
             }
-            fetch('/api/stats')
+            fetch(`${API_BASE}/api/stats`)
                 .then(r => r.json())
                 .then(data => {
                     document.getElementById('stat-tasks').textContent = '20';
@@ -417,7 +612,8 @@
                 .catch(() => {
                     document.getElementById('stat-revenue').textContent = '$5.8k';
                 });
-
+        }
+        
         function scrollToEditor() {
             document.getElementById('editor-section').scrollIntoView({ behavior: 'smooth' });
         }
@@ -434,7 +630,7 @@
             outputDiv.innerHTML = '<div class="spinner"></div> AI is analyzing your query...';
             
             try {
-                const response = await fetch('/api/explain-query', {
+                const response = await fetch(`${API_BASE}/api/explain-query`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ query: query })
@@ -467,7 +663,7 @@
             outputDiv.innerHTML = '<div class="spinner"></div> AI is analyzing error...';
             
             try {
-                const response = await fetch('/api/analyze-error', {
+                const response = await fetch(`${API_BASE}/api/analyze-error`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ error: errorMsg })
@@ -499,7 +695,7 @@
             outputDiv.innerHTML = '<div class="spinner"></div> AI is generating suggestions...';
             
             try {
-                const response = await fetch('/api/suggest-queries', {
+                const response = await fetch(`${API_BASE}/api/suggest-queries`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ table: 'all' })
@@ -536,7 +732,7 @@
             outputDiv.innerHTML = '<div class="spinner"></div> AI is optimizing your query...';
             
             try {
-                const response = await fetch('/api/optimize-query', {
+                const response = await fetch(`${API_BASE}/api/optimize-query`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ query: query })
@@ -570,7 +766,7 @@
             outputDiv.innerHTML = '<div class="spinner"></div> AI is building your learning path...';
             
             try {
-                const response = await fetch('/api/learning-path');
+                const response = await fetch(`${API_BASE}/api/learning-path`);
                 const data = await response.json();
                 
                 let html = '<div style="padding: 16px; background: var(--bg3); border-radius: 8px;">';
@@ -607,7 +803,7 @@
             outputDiv.innerHTML = '<div class="spinner"></div> AI Tutor is thinking...';
             
             try {
-                const response = await fetch('/api/ai-tutor', {
+                const response = await fetch(`${API_BASE}/api/ai-tutor`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ message: message })

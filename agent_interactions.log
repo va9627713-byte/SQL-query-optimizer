@@ -1,0 +1,1173 @@
+2026-04-09 16:31:31,582 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-09 16:31:31,583 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-09 16:36:59,419 [INFO] 127.0.0.1 - - [09/Apr/2026 16:36:59] "GET / HTTP/1.1" 200 -
+2026-04-09 16:36:59,881 [INFO] 127.0.0.1 - - [09/Apr/2026 16:36:59] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-09 16:37:59,630 [INFO] 127.0.0.1 - - [09/Apr/2026 16:37:59] "GET / HTTP/1.1" 200 -
+2026-04-09 16:38:00,030 [INFO] 127.0.0.1 - - [09/Apr/2026 16:38:00] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-09 16:38:06,793 [INFO] 127.0.0.1 - - [09/Apr/2026 16:38:06] "GET / HTTP/1.1" 200 -
+2026-04-09 16:38:07,106 [INFO] 127.0.0.1 - - [09/Apr/2026 16:38:07] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-09 16:40:12,010 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 16:40:12,014 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 16:40:12,019 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 16:42:49,950 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 16:42:49,954 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 16:42:49,957 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:12:59,855 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-09 18:12:59,858 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-09 18:14:38,090 [INFO] 127.0.0.1 - - [09/Apr/2026 18:14:38] "GET / HTTP/1.1" 200 -
+2026-04-09 18:14:38,330 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:14:38,331 [INFO] 127.0.0.1 - - [09/Apr/2026 18:14:38] "POST /reset HTTP/1.1" 200 -
+2026-04-09 18:18:20,863 [INFO] 127.0.0.1 - - [09/Apr/2026 18:18:20] "GET /health HTTP/1.1" 200 -
+2026-04-09 18:30:53,000 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 0.00 | Query: SELECT * FROM employees LIMIT 10;
+2026-04-09 18:30:53,013 [INFO] 127.0.0.1 - - [09/Apr/2026 18:30:53] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:31:06,635 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:06] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:08,049 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:08] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:08,803 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:08] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:09,297 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:09] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:09,527 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:09] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:10,340 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:10] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-09 18:31:13,111 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:13] "GET /api/hint/task_1 HTTP/1.1" 200 -
+2026-04-09 18:31:20,493 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:20] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:22,430 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:22] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:22,678 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:22] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:22,705 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:22] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:31:24,033 [INFO] AGENT_QUERY | Task: task_1 | Step: 2 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 18:31:24,034 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:24] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:31:25,570 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:25] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:31:27,067 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:27] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:31:27,709 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:27] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:31:28,910 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:28] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:31:29,425 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:29] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:31:38,703 [INFO] SESSION_RESET | Task: task_10
+2026-04-09 18:31:38,706 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:38] "POST /reset HTTP/1.1" 200 -
+2026-04-09 18:31:41,361 [INFO] SESSION_RESET | Task: task_11
+2026-04-09 18:31:41,362 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:41] "POST /reset HTTP/1.1" 200 -
+2026-04-09 18:31:43,553 [INFO] SESSION_RESET | Task: task_12
+2026-04-09 18:31:43,557 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:43] "POST /reset HTTP/1.1" 200 -
+2026-04-09 18:31:45,167 [INFO] SESSION_RESET | Task: task_13
+2026-04-09 18:31:45,169 [INFO] 127.0.0.1 - - [09/Apr/2026 18:31:45] "POST /reset HTTP/1.1" 200 -
+2026-04-09 18:34:09,101 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:34:09,111 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 18:34:09,118 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:34:40,406 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:34:40,409 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 18:34:40,412 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:44:22,543 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:22] "GET / HTTP/1.1" 200 -
+2026-04-09 18:44:22,664 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:44:22,687 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:22] "POST /reset HTTP/1.1" 200 -
+2026-04-09 18:44:22,927 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:22] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-09 18:44:28,529 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:28] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:29,750 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:29] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:30,346 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:30] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:30,563 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:30] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:30,611 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:30] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:30,943 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:30] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:31,464 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:31] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:33,161 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:33] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-09 18:44:36,186 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 18:44:36,188 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:36] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:44:36,844 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:36] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:44:42,299 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:42] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:42,561 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:42] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:42,670 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:42] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:42,920 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:42] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:45,054 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:45] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:45,836 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:45] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:44:59,413 [INFO] 127.0.0.1 - - [09/Apr/2026 18:44:59] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:01,224 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:01] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:01,426 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:01] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:01,489 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:01] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:03,813 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:03] "GET / HTTP/1.1" 200 -
+2026-04-09 18:45:04,125 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 18:45:04,126 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:04] "POST /reset HTTP/1.1" 200 -
+2026-04-09 18:45:04,236 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:04] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-09 18:45:06,943 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:06] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:08,270 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:08] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:08,805 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:08] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:09,138 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:09] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:10,976 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:10] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:11,176 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:11] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:11,242 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:11] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:13,413 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 0.00 | Query: SELECT * FROM employees LIMIT 10;
+2026-04-09 18:45:13,414 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:13] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:45:15,395 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:15] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:31,521 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:31] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-09 18:45:33,740 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:33] "GET /api/hint/task_1 HTTP/1.1" 200 -
+2026-04-09 18:45:40,048 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:40] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 18:45:41,911 [INFO] AGENT_QUERY | Task: task_1 | Step: 2 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 18:45:41,911 [INFO] 127.0.0.1 - - [09/Apr/2026 18:45:41] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:46:07,707 [INFO] 127.0.0.1 - - [09/Apr/2026 18:46:07] "POST /step HTTP/1.1" 200 -
+2026-04-09 18:46:08,917 [INFO] 127.0.0.1 - - [09/Apr/2026 18:46:08] "POST /step HTTP/1.1" 200 -
+2026-04-09 19:17:57,901 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 19:17:57,907 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 19:17:57,913 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:11:56,828 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:11:56,836 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 22:11:56,842 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:18:55,411 [INFO] 127.0.0.1 - - [09/Apr/2026 22:18:55] "GET / HTTP/1.1" 200 -
+2026-04-09 22:18:55,832 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:18:55,836 [INFO] 127.0.0.1 - - [09/Apr/2026 22:18:55] "POST /reset HTTP/1.1" 200 -
+2026-04-09 22:18:55,869 [INFO] 127.0.0.1 - - [09/Apr/2026 22:18:55] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-09 22:19:07,981 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:07] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:19:09,084 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:09] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:19:14,421 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:14] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:19:14,687 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:14] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:19:17,505 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:17] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 22:19:18,244 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:18] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 22:19:28,091 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:28] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:19:28,620 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:28] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:19:29,270 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:29] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:19:36,224 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:36] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-09 22:19:37,444 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:37] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-09 22:19:40,745 [INFO] SESSION_RESET | Task: task_6
+2026-04-09 22:19:40,748 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:40] "POST /reset HTTP/1.1" 200 -
+2026-04-09 22:19:42,138 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:42] "GET /api/answer/task_6 HTTP/1.1" 200 -
+2026-04-09 22:19:44,728 [INFO] AGENT_QUERY | Task: task_6 | Step: 1 | Score: 1.00 | Query: SELECT name, hire_date, department FROM employees WHERE hire_date BETWEEN '2021-01-01' AND '2022-12-31';
+2026-04-09 22:19:44,732 [INFO] 127.0.0.1 - - [09/Apr/2026 22:19:44] "POST /step HTTP/1.1" 200 -
+2026-04-09 22:25:33,789 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:25:33,791 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 22:25:33,795 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:26:03,618 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:26:03,620 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 22:26:03,624 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:40:41,022 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:40:41,025 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 22:40:41,030 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:44:44,917 [INFO] 127.0.0.1 - - [09/Apr/2026 22:44:44] "GET / HTTP/1.1" 200 -
+2026-04-09 22:44:45,072 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:44:45,075 [INFO] 127.0.0.1 - - [09/Apr/2026 22:44:45] "POST /reset HTTP/1.1" 200 -
+2026-04-09 22:44:45,277 [INFO] 127.0.0.1 - - [09/Apr/2026 22:44:45] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-09 22:44:58,105 [INFO] 127.0.0.1 - - [09/Apr/2026 22:44:58] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-09 22:48:00,551 [INFO] SESSION_RESET | Task: task_1
+2026-04-09 22:48:00,557 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-09 22:48:00,563 [INFO] SESSION_RESET | Task: task_1
+2026-04-10 10:41:21,857 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 0.00 | Query: SELECT * FROM employees LIMIT 10;
+2026-04-10 10:41:21,927 [INFO] 127.0.0.1 - - [10/Apr/2026 10:41:21] "POST /step HTTP/1.1" 200 -
+2026-04-10 10:41:22,335 [INFO] AGENT_QUERY | Task: task_1 | Step: 2 | Score: 0.00 | Query: SELECT * FROM employees LIMIT 10;
+2026-04-10 10:41:22,360 [INFO] 127.0.0.1 - - [10/Apr/2026 10:41:22] "POST /step HTTP/1.1" 200 -
+2026-04-10 10:41:36,624 [INFO] SESSION_RESET | Task: task_10
+2026-04-10 10:41:36,672 [INFO] 127.0.0.1 - - [10/Apr/2026 10:41:36] "POST /reset HTTP/1.1" 200 -
+2026-04-10 10:41:39,979 [INFO] 127.0.0.1 - - [10/Apr/2026 10:41:39] "GET /api/answer/task_10 HTTP/1.1" 200 -
+2026-04-10 10:41:41,607 [INFO] AGENT_QUERY | Task: task_10 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);
+2026-04-10 10:41:41,611 [INFO] 127.0.0.1 - - [10/Apr/2026 10:41:41] "POST /step HTTP/1.1" 200 -
+2026-04-10 10:44:07,697 [INFO] 127.0.0.1 - - [10/Apr/2026 10:44:07] "POST /step HTTP/1.1" 200 -
+2026-04-10 10:44:14,662 [INFO] 127.0.0.1 - - [10/Apr/2026 10:44:14] "GET /api/answer/task_10 HTTP/1.1" 200 -
+2026-04-10 10:44:16,868 [INFO] 127.0.0.1 - - [10/Apr/2026 10:44:16] "GET /api/answer/task_10 HTTP/1.1" 200 -
+2026-04-10 10:44:18,580 [INFO] 127.0.0.1 - - [10/Apr/2026 10:44:18] "GET /api/hint/task_10 HTTP/1.1" 200 -
+2026-04-10 21:10:54,718 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:10:54,720 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:11:12,424 [INFO] 127.0.0.1 - - [10/Apr/2026 21:11:12] "GET / HTTP/1.1" 200 -
+2026-04-10 21:11:13,071 [INFO] SESSION_RESET | Task: task_1
+2026-04-10 21:11:13,073 [INFO] 127.0.0.1 - - [10/Apr/2026 21:11:13] "POST /reset HTTP/1.1" 200 -
+2026-04-10 21:11:13,125 [INFO] 127.0.0.1 - - [10/Apr/2026 21:11:13] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-10 21:11:32,684 [INFO] 127.0.0.1 - - [10/Apr/2026 21:11:32] "GET / HTTP/1.1" 200 -
+2026-04-10 21:11:33,473 [INFO] SESSION_RESET | Task: task_1
+2026-04-10 21:11:33,474 [INFO] 127.0.0.1 - - [10/Apr/2026 21:11:33] "POST /reset HTTP/1.1" 200 -
+2026-04-10 21:15:52,542 [INFO] 127.0.0.1 - - [10/Apr/2026 21:15:52] "GET /health HTTP/1.1" 200 -
+2026-04-10 21:15:54,594 [INFO] 127.0.0.1 - - [10/Apr/2026 21:15:54] "[33mGET /api/history HTTP/1.1[0m" 404 -
+2026-04-10 21:15:55,512 [INFO] SESSION_RESET | Task: task_9
+2026-04-10 21:15:55,515 [INFO] 127.0.0.1 - - [10/Apr/2026 21:15:55] "POST /reset HTTP/1.1" 200 -
+2026-04-10 21:16:22,993 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:16:22,994 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:17:32,216 [INFO] 127.0.0.1 - - [10/Apr/2026 21:17:32] "[33mGET /api/history HTTP/1.1[0m" 404 -
+2026-04-10 21:17:58,444 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:17:58,446 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:19:07,068 [INFO] 127.0.0.1 - - [10/Apr/2026 21:19:07] "[33mGET /api/history HTTP/1.1[0m" 404 -
+2026-04-10 21:19:33,657 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:19:33,659 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:20:57,446 [INFO] 127.0.0.1 - - [10/Apr/2026 21:20:57] "[33mGET /api/history HTTP/1.1[0m" 404 -
+2026-04-10 21:21:48,849 [INFO] 127.0.0.1 - - [10/Apr/2026 21:21:48] "GET /api/stats HTTP/1.1" 200 -
+2026-04-10 21:21:51,113 [INFO] 127.0.0.1 - - [10/Apr/2026 21:21:51] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-10 21:22:18,378 [INFO] 127.0.0.1 - - [10/Apr/2026 21:22:18] "[31m[1mGET /api/random-query?difficulty=all HTTP/1.1[0m" 400 -
+2026-04-10 21:22:30,649 [INFO] 127.0.0.1 - - [10/Apr/2026 21:22:30] "GET /api/answer/task_9 HTTP/1.1" 200 -
+2026-04-10 21:22:35,878 [INFO] AGENT_QUERY | Task: task_9 | Step: 1 | Score: 1.00 | Query: SELECT department, COUNT(*) as emp_count FROM employees GROUP BY department HAVING COUNT(*) > 2;
+2026-04-10 21:22:35,882 [INFO] 127.0.0.1 - - [10/Apr/2026 21:22:35] "POST /step HTTP/1.1" 200 -
+2026-04-10 21:23:02,265 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:23:02,267 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:23:35,256 [INFO] 127.0.0.1 - - [10/Apr/2026 21:23:35] "[33mGET /api/test HTTP/1.1[0m" 404 -
+2026-04-10 21:23:51,097 [INFO] 127.0.0.1 - - [10/Apr/2026 21:23:51] "GET / HTTP/1.1" 200 -
+2026-04-10 21:25:34,317 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:25:34,319 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:25:34,342 [INFO]  * Restarting with stat
+2026-04-10 21:25:35,918 [WARNING]  * Debugger is active!
+2026-04-10 21:25:35,944 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 21:26:18,488 [INFO] 127.0.0.1 - - [10/Apr/2026 21:26:18] "[33mGET /api/history HTTP/1.1[0m" 404 -
+2026-04-10 21:26:25,497 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 21:26:25,678 [INFO]  * Restarting with stat
+2026-04-10 21:26:27,540 [WARNING]  * Debugger is active!
+2026-04-10 21:26:27,563 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 21:26:32,424 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 21:26:32,574 [INFO]  * Restarting with stat
+2026-04-10 21:26:33,601 [INFO] 127.0.0.1 - - [10/Apr/2026 21:26:33] "[33mGET /api/ping HTTP/1.1[0m" 404 -
+2026-04-10 21:26:34,141 [WARNING]  * Debugger is active!
+2026-04-10 21:26:34,177 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 21:26:46,146 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:26:46,147 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:26:46,163 [INFO]  * Restarting with stat
+2026-04-10 21:26:47,649 [WARNING]  * Debugger is active!
+2026-04-10 21:26:47,674 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 21:38:54,780 [INFO] 127.0.0.1 - - [10/Apr/2026 21:38:54] "[33mGET /api/ping HTTP/1.1[0m" 404 -
+2026-04-10 21:39:17,971 [INFO] 127.0.0.1 - - [10/Apr/2026 21:39:17] "GET /health HTTP/1.1" 200 -
+2026-04-10 21:39:39,621 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 21:39:39,650 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 21:39:40,020 [INFO]  * Restarting with stat
+2026-04-10 21:39:40,031 [INFO]  * Restarting with stat
+2026-04-10 21:39:52,244 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:39:52,246 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:39:52,264 [INFO]  * Restarting with stat
+2026-04-10 21:39:53,837 [WARNING]  * Debugger is active!
+2026-04-10 21:39:53,861 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 21:39:56,970 [INFO] 127.0.0.1 - - [10/Apr/2026 21:39:56] "GET / HTTP/1.1" 200 -
+2026-04-10 21:39:57,397 [INFO] SESSION_RESET | Task: task_1
+2026-04-10 21:39:57,402 [INFO] 127.0.0.1 - - [10/Apr/2026 21:39:57] "POST /reset HTTP/1.1" 200 -
+2026-04-10 21:40:22,013 [INFO] 127.0.0.1 - - [10/Apr/2026 21:40:22] "[33mGET /api/ping HTTP/1.1[0m" 404 -
+2026-04-10 21:40:24,047 [INFO] 127.0.0.1 - - [10/Apr/2026 21:40:24] "[33mGET /api/history HTTP/1.1[0m" 404 -
+2026-04-10 21:40:27,895 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 21:40:28,078 [INFO]  * Restarting with stat
+2026-04-10 21:40:29,554 [WARNING]  * Debugger is active!
+2026-04-10 21:40:29,581 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 21:40:58,037 [INFO] SESSION_RESET | Task: task_10
+2026-04-10 21:40:58,041 [INFO] 127.0.0.1 - - [10/Apr/2026 21:40:58] "POST /reset HTTP/1.1" 200 -
+2026-04-10 21:40:58,289 [INFO] SESSION_RESET | Task: task_10
+2026-04-10 21:40:58,291 [INFO] 127.0.0.1 - - [10/Apr/2026 21:40:58] "POST /reset HTTP/1.1" 200 -
+2026-04-10 21:41:09,189 [INFO] 127.0.0.1 - - [10/Apr/2026 21:41:09] "GET /api/answer/task_10 HTTP/1.1" 200 -
+2026-04-10 21:41:13,444 [INFO] AGENT_QUERY | Task: task_10 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);
+2026-04-10 21:41:13,450 [INFO] 127.0.0.1 - - [10/Apr/2026 21:41:13] "POST /step HTTP/1.1" 200 -
+2026-04-10 21:41:23,235 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 21:41:23,531 [INFO]  * Restarting with stat
+2026-04-10 21:41:24,576 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-10 21:41:24,577 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-10 21:41:24,594 [INFO]  * Restarting with stat
+2026-04-10 21:41:25,319 [WARNING]  * Debugger is active!
+2026-04-10 21:41:25,357 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 21:41:26,328 [WARNING]  * Debugger is active!
+2026-04-10 21:41:26,348 [INFO]  * Debugger PIN: 389-149-875
+2026-04-10 22:53:57,732 [INFO] 127.0.0.1 - - [10/Apr/2026 22:53:57] "[33mGET /api/ping HTTP/1.1[0m" 404 -
+2026-04-10 23:06:09,891 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 23:06:09,921 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-10 23:06:10,262 [INFO]  * Restarting with stat
+2026-04-10 23:06:10,265 [INFO]  * Restarting with stat
+2026-04-10 23:36:30,953 [INFO] 127.0.0.1 - - [10/Apr/2026 23:36:30] "GET / HTTP/1.1" 200 -
+2026-04-10 23:36:31,229 [INFO] SESSION_RESET | Task: task_1
+2026-04-10 23:36:31,232 [INFO] 127.0.0.1 - - [10/Apr/2026 23:36:31] "POST /reset HTTP/1.1" 200 -
+2026-04-10 23:40:02,426 [INFO] 127.0.0.1 - - [10/Apr/2026 23:40:02] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-10 23:40:07,671 [INFO] 127.0.0.1 - - [10/Apr/2026 23:40:07] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-10 23:40:09,798 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-10 23:40:09,805 [INFO] 127.0.0.1 - - [10/Apr/2026 23:40:09] "POST /step HTTP/1.1" 200 -
+2026-04-10 23:41:17,699 [INFO] 127.0.0.1 - - [10/Apr/2026 23:41:17] "GET / HTTP/1.1" 200 -
+2026-04-10 23:41:17,964 [INFO] SESSION_RESET | Task: task_1
+2026-04-10 23:41:17,965 [INFO] 127.0.0.1 - - [10/Apr/2026 23:41:17] "POST /reset HTTP/1.1" 200 -
+2026-04-10 23:41:42,776 [INFO] 127.0.0.1 - - [10/Apr/2026 23:41:42] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-10 23:41:44,636 [INFO] AGENT_QUERY | Task: task_1 | Step: 1 | Score: 1.00 | Query: SELECT name, salary FROM employees WHERE department = 'Engineering' AND salary > 80000;
+2026-04-10 23:41:44,638 [INFO] 127.0.0.1 - - [10/Apr/2026 23:41:44] "POST /step HTTP/1.1" 200 -
+2026-04-10 23:41:47,397 [INFO] 127.0.0.1 - - [10/Apr/2026 23:41:47] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-10 23:41:54,790 [INFO] 127.0.0.1 - - [10/Apr/2026 23:41:54] "GET /api/query-suggestions?category=all HTTP/1.1" 200 -
+2026-04-10 23:41:59,123 [INFO] 127.0.0.1 - - [10/Apr/2026 23:41:59] "[31m[1mGET /api/random-query?difficulty=all HTTP/1.1[0m" 400 -
+2026-04-11 10:31:39,755 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 1718, in reset
+    session.task_id = task_id
+    ^^^^^^^
+NameError: name 'session' is not defined. Did you mean: 'Session'?
+2026-04-11 10:31:39,858 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 1718, in reset
+    session.task_id = task_id
+    ^^^^^^^
+NameError: name 'session' is not defined. Did you mean: 'Session'?
+2026-04-11 10:31:46,367 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 1718, in reset
+    session.task_id = task_id
+    ^^^^^^^
+NameError: name 'session' is not defined. Did you mean: 'Session'?
+2026-04-11 10:31:46,381 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 1718, in reset
+    session.task_id = task_id
+    ^^^^^^^
+NameError: name 'session' is not defined. Did you mean: 'Session'?
+2026-04-11 10:32:06,952 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 1718, in reset
+    session.task_id = task_id
+    ^^^^^^^
+NameError: name 'session' is not defined. Did you mean: 'Session'?
+2026-04-11 10:33:26,273 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 10:33:26,281 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 10:33:30,915 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 10:33:30,923 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 10:33:44,362 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 10:34:21,767 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 10:34:21,824 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 11:11:12,170 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 11:11:12,189 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 14:53:50,382 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 14:53:50,418 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 14:54:43,861 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 14:54:43,887 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 14:59:30,173 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 14:59:30,203 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 15:02:02,669 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 15:02:02,699 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:26:56,601 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-11 21:26:56,633 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-11 21:26:56,657 [INFO]  * Restarting with stat
+2026-04-11 21:26:59,277 [WARNING]  * Debugger is active!
+2026-04-11 21:26:59,317 [INFO]  * Debugger PIN: 507-807-529
+2026-04-11 21:27:01,949 [INFO] 127.0.0.1 - - [11/Apr/2026 21:27:01] "GET /health HTTP/1.1" 200 -
+2026-04-11 21:27:22,330 [INFO] 127.0.0.1 - - [11/Apr/2026 21:27:22] "GET / HTTP/1.1" 200 -
+2026-04-11 21:27:23,141 [INFO] 127.0.0.1 - - [11/Apr/2026 21:27:23] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:28:28,342 [INFO] 127.0.0.1 - - [11/Apr/2026 21:28:28] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 21:39:00,264 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:39:00,305 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:43:05,413 [INFO] 127.0.0.1 - - [11/Apr/2026 21:43:05] "GET / HTTP/1.1" 200 -
+2026-04-11 21:43:05,440 [INFO] 127.0.0.1 - - [11/Apr/2026 21:43:05] "GET / HTTP/1.1" 200 -
+2026-04-11 21:43:06,100 [INFO] 127.0.0.1 - - [11/Apr/2026 21:43:06] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:43:13,085 [INFO] 127.0.0.1 - - [11/Apr/2026 21:43:13] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:43:52,696 [INFO] 127.0.0.1 - - [11/Apr/2026 21:43:52] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 21:44:37,303 [INFO] 127.0.0.1 - - [11/Apr/2026 21:44:37] "GET / HTTP/1.1" 200 -
+2026-04-11 21:46:32,474 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:46:32,623 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:47:03,698 [INFO] 127.0.0.1 - - [11/Apr/2026 21:47:03] "GET / HTTP/1.1" 200 -
+2026-04-11 21:47:04,233 [INFO] 127.0.0.1 - - [11/Apr/2026 21:47:04] "GET / HTTP/1.1" 200 -
+2026-04-11 21:47:05,161 [INFO] 127.0.0.1 - - [11/Apr/2026 21:47:05] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:47:06,907 [INFO] 127.0.0.1 - - [11/Apr/2026 21:47:06] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:47:49,582 [INFO] 127.0.0.1 - - [11/Apr/2026 21:47:49] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 21:50:00,364 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:50:00,402 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:50:53,866 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:50:53,909 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:57:04,035 [INFO] 127.0.0.1 - - [11/Apr/2026 21:57:04] "GET / HTTP/1.1" 200 -
+2026-04-11 21:57:04,092 [INFO] 127.0.0.1 - - [11/Apr/2026 21:57:04] "GET / HTTP/1.1" 200 -
+2026-04-11 21:57:04,821 [INFO] 127.0.0.1 - - [11/Apr/2026 21:57:04] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:57:07,430 [INFO] 127.0.0.1 - - [11/Apr/2026 21:57:07] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:57:19,244 [INFO] 127.0.0.1 - - [11/Apr/2026 21:57:19] "GET /api/hint/task_1 HTTP/1.1" 200 -
+2026-04-11 21:57:21,619 [INFO] 127.0.0.1 - - [11/Apr/2026 21:57:21] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 21:59:39,405 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 21:59:39,448 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:18:18,386 [INFO] 127.0.0.1 - - [11/Apr/2026 22:18:18] "GET / HTTP/1.1" 200 -
+2026-04-11 22:18:18,405 [INFO] 127.0.0.1 - - [11/Apr/2026 22:18:18] "GET / HTTP/1.1" 200 -
+2026-04-11 22:18:18,884 [INFO] 127.0.0.1 - - [11/Apr/2026 22:18:18] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:18:19,268 [INFO] 127.0.0.1 - - [11/Apr/2026 22:18:19] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:21:09,709 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:21:09,778 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:24:15,881 [INFO] 127.0.0.1 - - [11/Apr/2026 22:24:15] "GET / HTTP/1.1" 200 -
+2026-04-11 22:24:15,996 [INFO] 127.0.0.1 - - [11/Apr/2026 22:24:15] "GET / HTTP/1.1" 200 -
+2026-04-11 22:24:16,731 [INFO] 127.0.0.1 - - [11/Apr/2026 22:24:16] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:24:56,305 [INFO] 127.0.0.1 - - [11/Apr/2026 22:24:56] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 22:26:41,628 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:26:41,655 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:33:45,695 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:33:45,727 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:35:56,706 [INFO] 127.0.0.1 - - [11/Apr/2026 22:35:56] "GET / HTTP/1.1" 200 -
+2026-04-11 22:35:56,749 [INFO] 127.0.0.1 - - [11/Apr/2026 22:35:56] "GET / HTTP/1.1" 200 -
+2026-04-11 22:35:57,390 [INFO] 127.0.0.1 - - [11/Apr/2026 22:35:57] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:35:59,845 [INFO] 127.0.0.1 - - [11/Apr/2026 22:35:59] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:36:20,077 [INFO] 127.0.0.1 - - [11/Apr/2026 22:36:20] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 22:37:10,960 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:37:10,991 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:38:32,882 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:38:32,922 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:39:26,220 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:26] "GET / HTTP/1.1" 200 -
+2026-04-11 22:39:26,331 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:26] "GET / HTTP/1.1" 200 -
+2026-04-11 22:39:27,661 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:27] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:39:28,096 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:28] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:39:41,755 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:41] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-11 22:39:42,314 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:42] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-11 22:39:43,388 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:43] "GET /api/hint/null HTTP/1.1" 200 -
+2026-04-11 22:39:43,541 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:43] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:39:43,649 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:43] "GET /api/hint/null HTTP/1.1" 200 -
+2026-04-11 22:39:43,699 [INFO] 127.0.0.1 - - [11/Apr/2026 22:39:43] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:40:05,953 [INFO] 127.0.0.1 - - [11/Apr/2026 22:40:05] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 22:44:19,920 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:44:19,951 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:45:20,926 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:45:20,948 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:45:30,358 [INFO] 127.0.0.1 - - [11/Apr/2026 22:45:30] "GET / HTTP/1.1" 200 -
+2026-04-11 22:45:30,375 [INFO] 127.0.0.1 - - [11/Apr/2026 22:45:30] "GET / HTTP/1.1" 200 -
+2026-04-11 22:45:30,874 [INFO] 127.0.0.1 - - [11/Apr/2026 22:45:30] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:45:31,393 [INFO] 127.0.0.1 - - [11/Apr/2026 22:45:31] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:45:51,534 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:45:51,563 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:46:03,089 [INFO] 127.0.0.1 - - [11/Apr/2026 22:46:03] "GET /api/hint/task_1 HTTP/1.1" 200 -
+2026-04-11 22:46:03,950 [INFO] 127.0.0.1 - - [11/Apr/2026 22:46:03] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:46:04,419 [INFO] 127.0.0.1 - - [11/Apr/2026 22:46:04] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-11 22:48:10,726 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:48:10,754 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:48:28,036 [INFO] 127.0.0.1 - - [11/Apr/2026 22:48:28] "GET / HTTP/1.1" 200 -
+2026-04-11 22:48:28,048 [INFO] 127.0.0.1 - - [11/Apr/2026 22:48:28] "GET / HTTP/1.1" 200 -
+2026-04-11 22:48:28,586 [INFO] 127.0.0.1 - - [11/Apr/2026 22:48:28] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:48:28,929 [INFO] 127.0.0.1 - - [11/Apr/2026 22:48:28] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:50:22,604 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:50:22,632 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:51:03,427 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:51:03,545 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:51:17,757 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:51:17,777 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:52:36,823 [INFO] 127.0.0.1 - - [11/Apr/2026 22:52:36] "GET / HTTP/1.1" 200 -
+2026-04-11 22:52:36,838 [INFO] 127.0.0.1 - - [11/Apr/2026 22:52:36] "GET / HTTP/1.1" 200 -
+2026-04-11 22:52:37,758 [INFO] 127.0.0.1 - - [11/Apr/2026 22:52:37] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:52:38,067 [INFO] 127.0.0.1 - - [11/Apr/2026 22:52:38] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:52:58,339 [INFO] 127.0.0.1 - - [11/Apr/2026 22:52:58] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 22:55:17,540 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:55:17,567 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:55:34,390 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:55:34,682 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:56:42,711 [INFO] 127.0.0.1 - - [11/Apr/2026 22:56:42] "GET / HTTP/1.1" 200 -
+2026-04-11 22:57:13,927 [INFO] 127.0.0.1 - - [11/Apr/2026 22:57:13] "GET / HTTP/1.1" 200 -
+2026-04-11 22:57:13,951 [INFO] 127.0.0.1 - - [11/Apr/2026 22:57:13] "GET / HTTP/1.1" 200 -
+2026-04-11 22:57:14,496 [INFO] 127.0.0.1 - - [11/Apr/2026 22:57:14] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:57:15,137 [INFO] 127.0.0.1 - - [11/Apr/2026 22:57:15] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:57:27,800 [INFO] 127.0.0.1 - - [11/Apr/2026 22:57:27] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-11 22:57:29,328 [INFO] 127.0.0.1 - - [11/Apr/2026 22:57:29] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:58:01,138 [INFO] 127.0.0.1 - - [11/Apr/2026 22:58:01] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 22:59:24,333 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:59:24,369 [INFO] SESSION_RESET | Task: task_1
+2026-04-11 22:59:54,520 [INFO] 127.0.0.1 - - [11/Apr/2026 22:59:54] "GET / HTTP/1.1" 200 -
+2026-04-11 22:59:54,561 [INFO] 127.0.0.1 - - [11/Apr/2026 22:59:54] "GET / HTTP/1.1" 200 -
+2026-04-11 22:59:55,254 [INFO] 127.0.0.1 - - [11/Apr/2026 22:59:55] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 22:59:55,585 [INFO] 127.0.0.1 - - [11/Apr/2026 22:59:55] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 23:00:10,943 [INFO] 127.0.0.1 - - [11/Apr/2026 23:00:10] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-11 23:00:21,150 [INFO] 127.0.0.1 - - [11/Apr/2026 23:00:21] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-11 23:00:22,628 [INFO] 127.0.0.1 - - [11/Apr/2026 23:00:22] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-11 23:00:28,458 [INFO] 127.0.0.1 - - [11/Apr/2026 23:00:28] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-11 23:00:30,872 [INFO] 127.0.0.1 - - [11/Apr/2026 23:00:30] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-11 23:00:31,186 [INFO] 127.0.0.1 - - [11/Apr/2026 23:00:31] "[31m[1mPOST /step HTTP/1.1[0m" 400 -
+2026-04-11 23:01:04,830 [INFO] 127.0.0.1 - - [11/Apr/2026 23:01:04] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-12 11:49:59,947 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 11:49:59,987 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 11:52:01,720 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 11:52:01,755 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:08:27,129 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:08:27,151 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:12:43,196 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:12:43,227 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:14:07,804 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:14:07,827 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:14:44,728 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:14:44,762 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:15:00,961 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:15:00,988 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:19:05,198 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-12 12:19:05,201 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-12 12:19:05,225 [INFO]  * Restarting with stat
+2026-04-12 12:19:06,514 [WARNING]  * Debugger is active!
+2026-04-12 12:19:06,534 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 12:19:22,243 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:22] "GET / HTTP/1.1" 200 -
+2026-04-12 12:19:22,254 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:22] "GET / HTTP/1.1" 200 -
+2026-04-12 12:19:22,885 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:22] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:19:23,199 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:23] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:19:31,731 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:31] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-12 12:19:32,377 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:32] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-12 12:19:33,331 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:33] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:19:53,005 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:53] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-12 12:19:54,542 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:54] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-12 12:19:54,815 [INFO] 127.0.0.1 - - [12/Apr/2026 12:19:54] "[31m[1mPOST /step HTTP/1.1[0m" 400 -
+2026-04-12 12:20:01,300 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:01] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-12 12:20:25,805 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:25] "GET / HTTP/1.1" 200 -
+2026-04-12 12:20:28,046 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:28] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:20:35,329 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:35] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-12 12:20:36,839 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:36] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:20:41,012 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:41] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-12 12:20:43,015 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:43] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-12 12:20:44,288 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:44] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-12 12:20:44,808 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:44] "[31m[1mPOST /step HTTP/1.1[0m" 400 -
+2026-04-12 12:20:49,496 [INFO] 127.0.0.1 - - [12/Apr/2026 12:20:49] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-04-12 12:22:19,170 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 12:22:19,829 [INFO]  * Restarting with stat
+2026-04-12 12:22:22,548 [WARNING]  * Debugger is active!
+2026-04-12 12:22:22,589 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 12:22:28,537 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:22:28,567 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:32:09,705 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 12:32:10,834 [INFO]  * Restarting with stat
+2026-04-12 12:32:13,788 [WARNING]  * Debugger is active!
+2026-04-12 12:32:13,825 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 12:32:51,555 [INFO] 127.0.0.1 - - [12/Apr/2026 12:32:51] "GET / HTTP/1.1" 200 -
+2026-04-12 12:32:51,568 [INFO] 127.0.0.1 - - [12/Apr/2026 12:32:51] "GET / HTTP/1.1" 200 -
+2026-04-12 12:32:52,145 [INFO] 127.0.0.1 - - [12/Apr/2026 12:32:52] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:32:52,477 [INFO] 127.0.0.1 - - [12/Apr/2026 12:32:52] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:33:03,989 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:33:04,000 [INFO] 127.0.0.1 - - [12/Apr/2026 12:33:04] "POST /reset HTTP/1.1" 200 -
+2026-04-12 12:33:04,237 [INFO] 127.0.0.1 - - [12/Apr/2026 12:33:04] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 12:33:04,354 [INFO] 127.0.0.1 - - [12/Apr/2026 12:33:04] "POST /step HTTP/1.1" 200 -
+2026-04-12 12:33:06,396 [INFO] 127.0.0.1 - - [12/Apr/2026 12:33:06] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:33:09,084 [INFO] 127.0.0.1 - - [12/Apr/2026 12:33:09] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 12:33:11,943 [INFO] 127.0.0.1 - - [12/Apr/2026 12:33:11] "POST /step HTTP/1.1" 200 -
+2026-04-12 12:35:44,875 [INFO] 127.0.0.1 - - [12/Apr/2026 12:35:44] "POST /api/explain-query HTTP/1.1" 200 -
+2026-04-12 12:35:47,552 [INFO] 127.0.0.1 - - [12/Apr/2026 12:35:47] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-12 12:35:50,271 [INFO] 127.0.0.1 - - [12/Apr/2026 12:35:50] "GET /api/hint/null HTTP/1.1" 200 -
+2026-04-12 12:35:51,650 [INFO] 127.0.0.1 - - [12/Apr/2026 12:35:51] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-12 12:35:53,252 [INFO] 127.0.0.1 - - [12/Apr/2026 12:35:53] "GET /api/answer/null HTTP/1.1" 200 -
+2026-04-12 12:35:54,091 [INFO] 127.0.0.1 - - [12/Apr/2026 12:35:54] "[31m[1mPOST /reset HTTP/1.1[0m" 400 -
+2026-04-12 12:35:54,727 [INFO] 127.0.0.1 - - [12/Apr/2026 12:35:54] "POST /step HTTP/1.1" 200 -
+2026-04-12 12:36:00,056 [INFO] 127.0.0.1 - - [12/Apr/2026 12:36:00] "GET / HTTP/1.1" 200 -
+2026-04-12 12:36:02,270 [INFO] 127.0.0.1 - - [12/Apr/2026 12:36:02] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:36:33,384 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:36:33,389 [INFO] 127.0.0.1 - - [12/Apr/2026 12:36:33] "POST /reset HTTP/1.1" 200 -
+2026-04-12 12:36:33,630 [INFO] 127.0.0.1 - - [12/Apr/2026 12:36:33] "POST /step HTTP/1.1" 200 -
+2026-04-12 12:36:37,008 [INFO] 127.0.0.1 - - [12/Apr/2026 12:36:37] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 12:36:38,658 [INFO] 127.0.0.1 - - [12/Apr/2026 12:36:38] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:36:39,460 [INFO] 127.0.0.1 - - [12/Apr/2026 12:36:39] "POST /step HTTP/1.1" 200 -
+2026-04-12 12:36:57,623 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:36:57,645 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:40:31,136 [INFO] 127.0.0.1 - - [12/Apr/2026 12:40:31] "GET / HTTP/1.1" 200 -
+2026-04-12 12:40:31,165 [INFO] 127.0.0.1 - - [12/Apr/2026 12:40:31] "GET / HTTP/1.1" 200 -
+2026-04-12 12:40:31,743 [INFO] 127.0.0.1 - - [12/Apr/2026 12:40:31] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:40:32,083 [INFO] 127.0.0.1 - - [12/Apr/2026 12:40:32] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:43:03,599 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:43:03,627 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:44:03,717 [INFO] 127.0.0.1 - - [12/Apr/2026 12:44:03] "GET / HTTP/1.1" 200 -
+2026-04-12 12:44:04,066 [INFO] 127.0.0.1 - - [12/Apr/2026 12:44:04] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:46:56,781 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:46:56,814 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:47:26,307 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 12:47:32,465 [INFO]  * Restarting with stat
+2026-04-12 12:47:35,483 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:47:35,520 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:47:36,337 [WARNING]  * Debugger is active!
+2026-04-12 12:47:36,396 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 12:49:54,353 [INFO] 127.0.0.1 - - [12/Apr/2026 12:49:54] "GET / HTTP/1.1" 200 -
+2026-04-12 12:49:54,737 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 12:49:54,739 [INFO] 127.0.0.1 - - [12/Apr/2026 12:49:54] "POST /reset HTTP/1.1" 200 -
+2026-04-12 12:49:54,836 [INFO] 127.0.0.1 - - [12/Apr/2026 12:49:54] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:50:02,652 [INFO] 127.0.0.1 - - [12/Apr/2026 12:50:02] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 12:50:03,742 [INFO] 127.0.0.1 - - [12/Apr/2026 12:50:03] "GET /api/leaderboard HTTP/1.1" 200 -
+2026-04-12 12:50:04,157 [INFO] 127.0.0.1 - - [12/Apr/2026 12:50:04] "GET /api/leaderboard HTTP/1.1" 200 -
+2026-04-12 12:50:15,757 [INFO] 127.0.0.1 - - [12/Apr/2026 12:50:15] "GET /api/leaderboard HTTP/1.1" 200 -
+2026-04-12 12:50:20,599 [INFO] 127.0.0.1 - - [12/Apr/2026 12:50:20] "GET /api/tutorials HTTP/1.1" 200 -
+2026-04-12 12:50:25,651 [INFO] 127.0.0.1 - - [12/Apr/2026 12:50:25] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 13:00:09,805 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 13:00:10,693 [INFO]  * Restarting with stat
+2026-04-12 13:02:24,120 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 542, in create_db
+    cur.execute("INSERT INTO employees VALUES (?,?,?,?,?,?,?,?,?,?,?)", emp)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table employees has 10 columns but 11 values were supplied
+2026-04-12 13:02:24,350 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2174, in reset
+    sess.db_conn = create_db()
+                   ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 542, in create_db
+    cur.execute("INSERT INTO employees VALUES (?,?,?,?,?,?,?,?,?,?,?)", emp)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table employees has 10 columns but 11 values were supplied
+2026-04-12 13:02:29,235 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 542, in create_db
+    cur.execute("INSERT INTO employees VALUES (?,?,?,?,?,?,?,?,?,?,?)", emp)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table employees has 10 columns but 11 values were supplied
+2026-04-12 13:02:29,247 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2174, in reset
+    sess.db_conn = create_db()
+                   ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 542, in create_db
+    cur.execute("INSERT INTO employees VALUES (?,?,?,?,?,?,?,?,?,?,?)", emp)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table employees has 10 columns but 11 values were supplied
+2026-04-12 13:02:38,291 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 542, in create_db
+    cur.execute("INSERT INTO employees VALUES (?,?,?,?,?,?,?,?,?,?,?)", emp)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table employees has 10 columns but 11 values were supplied
+2026-04-12 13:02:38,302 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2174, in reset
+    sess.db_conn = create_db()
+                   ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 542, in create_db
+    cur.execute("INSERT INTO employees VALUES (?,?,?,?,?,?,?,?,?,?,?)", emp)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table employees has 10 columns but 11 values were supplied
+2026-04-12 13:04:02,913 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:03,044 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2174, in reset
+    sess.db_conn = create_db()
+                   ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:07,648 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:07,715 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2174, in reset
+    sess.db_conn = create_db()
+                   ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:23,133 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:23,208 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2174, in reset
+    sess.db_conn = create_db()
+                   ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:27,618 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:27,681 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2174, in reset
+    sess.db_conn = create_db()
+                   ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:04:32,464 [ERROR] Exception on /reset [POST]
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 2158, in reset
+    sess = get_session()
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 154, in get_session
+    USER_SESSIONS[uid].db_conn = create_db()
+                                 ~~~~~~~~~^^
+  File "C:\Users\HP\OneDrive\Desktop\sql query\app.py", line 567, in create_db
+    (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
+     ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+2026-04-12 13:05:18,900 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 13:05:19,022 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 13:56:07,185 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 13:56:07,295 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:15:08,912 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:15:09,043 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:20:52,539 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-12 14:20:52,542 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-12 14:20:52,558 [INFO]  * Restarting with stat
+2026-04-12 14:20:53,809 [WARNING]  * Debugger is active!
+2026-04-12 14:20:53,859 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 14:21:00,119 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:00] "GET / HTTP/1.1" 200 -
+2026-04-12 14:21:00,691 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:00] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:21:00,977 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:21:00,979 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:00] "POST /reset HTTP/1.1" 200 -
+2026-04-12 14:21:05,317 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:05] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:21:19,146 [INFO] SESSION_RESET | Task: task_8
+2026-04-12 14:21:19,147 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:19] "POST /reset HTTP/1.1" 200 -
+2026-04-12 14:21:28,885 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:28] "GET /api/answer/task_8 HTTP/1.1" 200 -
+2026-04-12 14:21:30,257 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:30] "POST /step HTTP/1.1" 200 -
+2026-04-12 14:21:34,335 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:34] "GET /api/answer/task_8 HTTP/1.1" 200 -
+2026-04-12 14:21:35,658 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:35] "GET /api/answer/task_8 HTTP/1.1" 200 -
+2026-04-12 14:21:37,429 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:37] "POST /step HTTP/1.1" 200 -
+2026-04-12 14:21:56,932 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:56] "GET / HTTP/1.1" 200 -
+2026-04-12 14:21:57,463 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:21:57,464 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:57] "POST /reset HTTP/1.1" 200 -
+2026-04-12 14:21:57,726 [INFO] 127.0.0.1 - - [12/Apr/2026 14:21:57] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:25:27,277 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:25:27,442 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:46:01,179 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-12 14:46:01,180 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-12 14:46:01,197 [INFO]  * Restarting with stat
+2026-04-12 14:46:02,425 [WARNING]  * Debugger is active!
+2026-04-12 14:46:02,459 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 14:46:24,804 [INFO] 127.0.0.1 - - [12/Apr/2026 14:46:24] "GET / HTTP/1.1" 200 -
+2026-04-12 14:46:25,159 [INFO] 127.0.0.1 - - [12/Apr/2026 14:46:25] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:46:25,326 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:46:25,328 [INFO] 127.0.0.1 - - [12/Apr/2026 14:46:25] "POST /reset HTTP/1.1" 200 -
+2026-04-12 14:46:40,157 [INFO] 127.0.0.1 - - [12/Apr/2026 14:46:40] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:46:41,670 [INFO] 127.0.0.1 - - [12/Apr/2026 14:46:41] "GET /api/tutorials HTTP/1.1" 200 -
+2026-04-12 14:46:48,712 [INFO] 127.0.0.1 - - [12/Apr/2026 14:46:48] "GET /api/tutorial/tutorial_10 HTTP/1.1" 200 -
+2026-04-12 14:47:20,167 [INFO] 127.0.0.1 - - [12/Apr/2026 14:47:20] "[31m[1mPOST /api/ai-tutor HTTP/1.1[0m" 405 -
+2026-04-12 14:47:42,185 [INFO] 127.0.0.1 - - [12/Apr/2026 14:47:42] "[31m[1mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 405 -
+2026-04-12 14:48:02,734 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:02] "GET / HTTP/1.1" 200 -
+2026-04-12 14:48:03,280 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:48:03,283 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:03] "POST /reset HTTP/1.1" 200 -
+2026-04-12 14:48:04,627 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:04] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:48:09,713 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:09] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:10,543 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:10] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:23,024 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:23] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:23,027 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:23] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:27,524 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:27] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:27,841 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:27] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:31,183 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:31] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:31,186 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:31] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:33,718 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:33] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:34,035 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:34] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:40,256 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:40] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:40,258 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:40] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:43,030 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:43] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:43,337 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:43] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:46,803 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:46] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:46,806 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:46] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:49,248 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:49] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:49,565 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:49] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:54,001 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:54] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:54,003 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:54] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:57,094 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:57] "POST /api/quiz-check HTTP/1.1" 200 -
+2026-04-12 14:48:57,409 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:57] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:48:59,782 [INFO] 127.0.0.1 - - [12/Apr/2026 14:48:59] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:49:04,193 [INFO] 127.0.0.1 - - [12/Apr/2026 14:49:04] "GET /api/quiz?category=intermediate HTTP/1.1" 200 -
+2026-04-12 14:49:05,842 [INFO] 127.0.0.1 - - [12/Apr/2026 14:49:05] "GET /api/quiz?category=advanced HTTP/1.1" 200 -
+2026-04-12 14:49:08,055 [INFO] 127.0.0.1 - - [12/Apr/2026 14:49:08] "GET /api/quiz?category=sql_basics HTTP/1.1" 200 -
+2026-04-12 14:49:11,634 [INFO] 127.0.0.1 - - [12/Apr/2026 14:49:11] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:49:34,424 [INFO] 127.0.0.1 - - [12/Apr/2026 14:49:34] "[31m[1mPOST /api/ai-tutor HTTP/1.1[0m" 405 -
+2026-04-12 14:49:42,289 [INFO] 127.0.0.1 - - [12/Apr/2026 14:49:42] "[31m[1mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 405 -
+2026-04-12 14:52:50,924 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 14:52:51,679 [INFO]  * Restarting with stat
+2026-04-12 14:52:57,501 [WARNING]  * Debugger is active!
+2026-04-12 14:52:57,651 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 14:53:10,837 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:53:11,071 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:53:35,674 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 14:53:36,018 [INFO]  * Restarting with stat
+2026-04-12 14:53:37,766 [WARNING]  * Debugger is active!
+2026-04-12 14:53:37,786 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 14:53:41,124 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:53:41,264 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:54:45,147 [INFO] 127.0.0.1 - - [12/Apr/2026 14:54:45] "GET / HTTP/1.1" 200 -
+2026-04-12 14:54:46,396 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:54:46,399 [INFO] 127.0.0.1 - - [12/Apr/2026 14:54:46] "POST /reset HTTP/1.1" 200 -
+2026-04-12 14:54:47,973 [INFO] 127.0.0.1 - - [12/Apr/2026 14:54:47] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:54:50,098 [INFO] 127.0.0.1 - - [12/Apr/2026 14:54:50] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 14:55:07,977 [INFO] 127.0.0.1 - - [12/Apr/2026 14:55:07] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 14:55:43,812 [INFO] 127.0.0.1 - - [12/Apr/2026 14:55:43] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 14:56:12,615 [INFO] 127.0.0.1 - - [12/Apr/2026 14:56:12] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 14:59:42,019 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 14:59:42,820 [INFO]  * Restarting with stat
+2026-04-12 14:59:44,890 [WARNING]  * Debugger is active!
+2026-04-12 14:59:44,918 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 14:59:59,189 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 14:59:59,304 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:00:39,039 [INFO] 127.0.0.1 - - [12/Apr/2026 15:00:39] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 15:03:46,446 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 15:03:47,397 [INFO]  * Restarting with stat
+2026-04-12 15:03:49,595 [WARNING]  * Debugger is active!
+2026-04-12 15:03:49,620 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 15:03:58,646 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 15:03:58,845 [INFO]  * Restarting with stat
+2026-04-12 15:04:00,334 [WARNING]  * Debugger is active!
+2026-04-12 15:04:00,351 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 15:04:18,761 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:04:18,904 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:05:36,566 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:05:36,675 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:07:18,205 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-12 15:07:18,208 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-12 15:07:18,213 [INFO]  * Restarting with stat
+2026-04-12 15:07:21,915 [WARNING]  * Debugger is active!
+2026-04-12 15:07:21,926 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 15:07:30,186 [INFO] 127.0.0.1 - - [12/Apr/2026 15:07:30] "GET / HTTP/1.1" 200 -
+2026-04-12 15:07:31,172 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:07:31,174 [INFO] 127.0.0.1 - - [12/Apr/2026 15:07:31] "POST /reset HTTP/1.1" 200 -
+2026-04-12 15:07:32,081 [INFO] 127.0.0.1 - - [12/Apr/2026 15:07:32] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 15:07:36,382 [INFO] 127.0.0.1 - - [12/Apr/2026 15:07:36] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 15:07:59,126 [INFO] AFC is enabled with max remote calls: 10.
+2026-04-12 15:07:59,439 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-04-12 15:07:59,453 [WARNING] Google AI failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 57.995770291s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '57s'}]}}, falling back to keyword responses
+2026-04-12 15:07:59,459 [INFO] 127.0.0.1 - - [12/Apr/2026 15:07:59] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 15:08:16,400 [INFO] AFC is enabled with max remote calls: 10.
+2026-04-12 15:08:16,678 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-04-12 15:08:16,680 [WARNING] Google AI failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 40.761170025s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}}, falling back to keyword responses
+2026-04-12 15:08:16,681 [INFO] 127.0.0.1 - - [12/Apr/2026 15:08:16] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 15:08:31,887 [INFO] AFC is enabled with max remote calls: 10.
+2026-04-12 15:08:32,103 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-04-12 15:08:32,106 [WARNING] Google AI failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 25.329668494s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25s'}]}}, falling back to keyword responses
+2026-04-12 15:08:32,107 [INFO] 127.0.0.1 - - [12/Apr/2026 15:08:32] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 15:11:03,477 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 15:11:04,545 [INFO]  * Restarting with stat
+2026-04-12 15:11:10,432 [WARNING]  * Debugger is active!
+2026-04-12 15:11:10,448 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 15:11:11,762 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:11:11,882 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:11:25,653 [INFO] AFC is enabled with max remote calls: 10.
+2026-04-12 15:11:25,900 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-04-12 15:11:25,902 [WARNING] Google AI failed for NL to SQL: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 31.53665843s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '31s'}]}}
+2026-04-12 15:11:36,947 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\app.py', reloading
+2026-04-12 15:11:37,652 [INFO]  * Restarting with stat
+2026-04-12 15:11:42,237 [WARNING]  * Debugger is active!
+2026-04-12 15:11:42,252 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 15:11:53,178 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:11:53,301 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:17:40,460 [INFO] 127.0.0.1 - - [12/Apr/2026 15:17:40] "GET /api/leaderboard HTTP/1.1" 200 -
+2026-04-12 15:36:44,008 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:36:44,123 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:37:23,640 [INFO]  * Detected change in 'C:\\Users\\HP\\OneDrive\\Desktop\\sql query\\demo_script.py', reloading
+2026-04-12 15:37:25,678 [INFO]  * Restarting with stat
+2026-04-12 15:37:30,981 [WARNING]  * Debugger is active!
+2026-04-12 15:37:30,996 [INFO]  * Debugger PIN: 334-317-073
+2026-04-12 15:37:42,551 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:37:42,672 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:40:19,597 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:19] "GET / HTTP/1.1" 200 -
+2026-04-12 15:40:20,634 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:40:20,638 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:20] "POST /reset HTTP/1.1" 200 -
+2026-04-12 15:40:21,648 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:21] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 15:40:42,700 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:42] "GET / HTTP/1.1" 200 -
+2026-04-12 15:40:42,971 [INFO] SESSION_RESET | Task: task_1
+2026-04-12 15:40:42,977 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:42] "POST /reset HTTP/1.1" 200 -
+2026-04-12 15:40:43,363 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:43] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 15:40:45,979 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:45] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 204 -
+2026-04-12 15:40:54,055 [INFO] AFC is enabled with max remote calls: 10.
+2026-04-12 15:40:54,390 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-04-12 15:40:54,399 [WARNING] Google AI failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 3.090338922s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '3s'}]}}, falling back to keyword responses
+2026-04-12 15:40:54,404 [INFO] 127.0.0.1 - - [12/Apr/2026 15:40:54] "POST /api/ai-tutor HTTP/1.1" 200 -
+2026-04-12 15:41:01,554 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:01] "GET /api/leaderboard HTTP/1.1" 200 -
+2026-04-12 15:41:32,110 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:32] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 15:41:33,895 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:33] "POST /step HTTP/1.1" 200 -
+2026-04-12 15:41:38,242 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:38] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 15:41:42,318 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:42] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 15:41:43,471 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:43] "POST /step HTTP/1.1" 200 -
+2026-04-12 15:41:45,965 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:45] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 15:41:49,659 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:49] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 15:41:53,520 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:53] "GET /api/answer/task_1 HTTP/1.1" 200 -
+2026-04-12 15:41:55,249 [INFO] 127.0.0.1 - - [12/Apr/2026 15:41:55] "POST /step HTTP/1.1" 200 -
+2026-04-12 15:49:30,226 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.29.19:7860
+2026-04-12 15:49:30,228 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-12 15:49:30,234 [INFO]  * Restarting with stat
+2026-04-12 15:49:33,780 [WARNING]  * Debugger is active!
+2026-04-12 15:49:33,822 [INFO]  * Debugger PIN: 334-317-073
